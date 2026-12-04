@@ -275,223 +275,183 @@
       color: #0f0c1d;
     }
 
-    /* Roland Kaiser Gala- & Bühnen-Stil */
+    /* Erweitertes Roland Kaiser Gala-, Samt- & Kaisermania-Design */
     body {
-      background-color: var(--bg-dark);
+      background-color: #0b0714;
       background-image:
-        radial-gradient(ellipse 85% 45% at 50% -5%, rgba(245, 185, 66, 0.16), transparent 65%),
-        radial-gradient(circle at 88% 18%, rgba(225, 29, 72, 0.09), transparent 45%),
-        linear-gradient(180deg, #0f0c1d 0%, #130f26 55%, #0b0816 100%);
+        radial-gradient(ellipse 90% 42% at 50% -4%, rgba(245, 185, 66, 0.24), transparent 62%),
+        radial-gradient(ellipse 55% 35% at 15% 12%, rgba(225, 29, 72, 0.16), transparent 60%),
+        radial-gradient(ellipse 55% 35% at 85% 12%, rgba(225, 29, 72, 0.16), transparent 60%),
+        radial-gradient(circle at 50% 95%, rgba(245, 185, 66, 0.1), transparent 55%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 1px,
+          transparent 1px,
+          transparent 48px
+        ),
+        linear-gradient(180deg, #0b0714 0%, #160d24 45%, #12091d 80%, #090611 100%);
       background-attachment: fixed;
     }
 
+    header {
+      background: linear-gradient(180deg, rgba(18, 10, 30, 0.96) 0%, rgba(13, 8, 22, 0.93) 100%);
+      border-bottom: 1px solid rgba(245, 185, 66, 0.32);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(245, 185, 66, 0.18);
+    }
+
+    .brand-avatar {
+      border: 2.5px solid #fde047;
+      box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.2), 0 6px 18px rgba(245, 185, 66, 0.42);
+    }
+
     h1 {
-      background: linear-gradient(90deg, #fffbeb 0%, #f5b942 52%, #fde68a 100%);
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, #fffbeb 0%, #f5b942 48%, #fde047 75%, #f59e0b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 18px rgba(245, 185, 66, 0.25);
+    }
+
+    .subtitle {
+      color: #e2d4b7;
+    }
+
+    .search-box input {
+      background: rgba(24, 15, 38, 0.9);
+      border: 1px solid rgba(245, 185, 66, 0.26);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .search-box input:focus {
+      border-color: #fde047;
+      box-shadow: 0 0 0 3px rgba(245, 185, 66, 0.16);
+    }
+
+    .chip {
+      background: rgba(26, 16, 40, 0.9);
+      border-color: rgba(245, 185, 66, 0.22);
+      color: #d6c7b2;
+    }
+
+    .chip.active {
+      background: linear-gradient(135deg, #fde047 0%, #f5b942 55%, #d97706 100%);
+      color: #140b1f;
+      border-color: #fef08a;
+      box-shadow: 0 4px 14px rgba(245, 185, 66, 0.35);
     }
 
     .rk-stage-ribbon {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 14px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, rgba(245, 185, 66, 0.14), rgba(180, 83, 9, 0.12), rgba(225, 29, 72, 0.12));
-      border: 1px solid rgba(245, 185, 66, 0.34);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-      font-size: 12px;
-      color: #fde68a;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 12% 50%, rgba(245, 185, 66, 0.22), transparent 55%),
+        linear-gradient(110deg, rgba(136, 19, 55, 0.42) 0%, rgba(30, 17, 48, 0.92) 48%, rgba(180, 83, 9, 0.35) 100%);
+      border: 1px solid rgba(245, 185, 66, 0.48);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      font-size: 12.5px;
+      color: #fef3c7;
     }
 
     .rk-stage-ribbon strong {
-      color: #ffffff;
-      letter-spacing: 0.02em;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13.5px;
+      color: #fde047;
+      letter-spacing: 0.03em;
+    }
+
+    .rk-stage-sub {
+      display: block;
+      font-size: 11px;
+      color: #e2d4b7;
+      margin-top: 2px;
     }
 
     .rk-rose-pill {
       flex-shrink: 0;
-      padding: 3px 9px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(245, 185, 66, 0.18);
-      border: 1px solid rgba(245, 185, 66, 0.45);
-      color: var(--gold);
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.26), rgba(225, 29, 72, 0.28));
+      border: 1px solid rgba(253, 224, 71, 0.55);
+      color: #fef08a;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .rk-gala-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 2px 0 12px 0;
+      color: rgba(245, 185, 66, 0.75);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .rk-gala-divider::before,
+    .rk-gala-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 185, 66, 0.45), transparent);
     }
 
     .song-card {
-      background: linear-gradient(165deg, rgba(28, 23, 52, 0.94) 0%, rgba(19, 15, 38, 0.96) 100%);
-      border-color: rgba(245, 185, 66, 0.16);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+      position: relative;
+      background: linear-gradient(160deg, rgba(34, 21, 54, 0.94) 0%, rgba(20, 12, 34, 0.97) 100%);
+      border: 1px solid rgba(245, 185, 66, 0.24);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 248, 220, 0.08);
+    }
+
+    .song-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(245, 185, 66, 0.55), rgba(244, 63, 94, 0.45), transparent);
+      opacity: 0.75;
     }
 
     .song-card:hover {
-      border-color: rgba(245, 185, 66, 0.45);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(245, 185, 66, 0.15);
+      background: linear-gradient(160deg, rgba(44, 27, 68, 0.96) 0%, rgba(25, 15, 42, 0.98) 100%);
+      border-color: rgba(253, 224, 71, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), 0 0 16px rgba(245, 185, 66, 0.14);
     }
 
-    .career-strip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow-x: auto;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      border-radius: 16px;
-      background: linear-gradient(120deg, rgba(28, 22, 54, 0.92), rgba(18, 14, 36, 0.96));
-      border: 1px solid rgba(245, 185, 66, 0.28);
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+    .cover-wrap {
+      border: 1.5px solid rgba(245, 185, 66, 0.35);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
     }
 
-    .career-strip::-webkit-scrollbar {
-      display: none;
+    .song-title {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.01em;
     }
 
-    .career-strip-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      flex-shrink: 0;
-      max-width: 92px;
-      line-height: 1.25;
+    .sheet {
+      background: linear-gradient(175deg, #211436 0%, #140c24 100%);
+      border: 1px solid rgba(245, 185, 66, 0.36);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
     }
 
-    .career-thumbs {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .career-thumb-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      color: var(--text-muted);
-      font-size: 10px;
-      font-weight: 700;
-      flex-shrink: 0;
-      transition: transform 0.14s ease, color 0.14s ease;
-    }
-
-    .career-thumb-btn:hover,
-    .career-thumb-btn.active {
-      color: #fde68a;
-      transform: translateY(-2px);
-    }
-
-    .career-thumb-frame {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1.5px solid rgba(245, 185, 66, 0.45);
-      background: #141028;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-      position: relative;
-    }
-
-    .career-thumb-btn.active .career-thumb-frame {
-      border-color: #fde047;
-      box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.35);
-    }
-
-    .career-thumb-frame img,
-    .career-thumb-frame svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      display: block;
-    }
-
-    .card-era-mini {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 5px;
-      vertical-align: middle;
-    }
-
-    .card-mini-portrait {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid rgba(245, 185, 66, 0.45);
-      flex-shrink: 0;
-      display: inline-flex;
-      background: #141028;
-    }
-
-    .card-mini-portrait svg,
-    .card-mini-portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      display: block;
-    }
-
-    .modal-era-gallery {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding: 8px 10px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(245, 185, 66, 0.22);
-      overflow-x: auto;
-    }
-
-    .modal-era-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .modal-era-item.current {
-      color: #fde047;
-    }
-
-    .modal-era-box {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1.5px solid rgba(245, 185, 66, 0.4);
-      background: #141028;
-    }
-
-    .modal-era-item.current .modal-era-box {
-      border-color: #fde047;
-      box-shadow: 0 0 0 2px rgba(245, 185, 66, 0.3);
-    }
-
-    .modal-era-box svg,
-    .modal-era-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 15%;
-      display: block;
+    .sheet-meta h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: #fffbeb;
     }
 
     /* Song List View */
@@ -1155,13 +1115,13 @@
 
 <main>
   <div class="rk-stage-ribbon">
-    <span>✨ <strong>Kaiser-Edition</strong> · Goldene Schlager-Klassiker, Duette &amp; Tour-Momente</span>
-    <span class="rk-rose-pill">1974–2026</span>
+    <div>
+      <span>👑 <strong>KAISER-GALA EDITION</strong> · Das musikalische Lebenswerk</span>
+      <span class="rk-stage-sub">🌹 Von <em>Santa Maria</em> &amp; <em>Joana</em> bis <em>Kaisermania</em> &amp; <em>Marathon</em></span>
+    </div>
+    <span class="rk-rose-pill">★ 50+ JAHRE ★</span>
   </div>
-  <div class="career-strip" id="careerStrip" aria-label="Roland Kaiser Karriere-Stationen">
-    <div class="career-strip-label">🎤 Karriere-Bilder</div>
-    <div class="career-thumbs" id="careerThumbs"></div>
-  </div>
+  <div class="rk-gala-divider">✦ Schlager · Leidenschaft · Bühne ✦</div>
   <div class="stats-bar">
     <span id="resultCount">71 Lieder angezeigt</span>
     <div class="view-switch">
@@ -1199,7 +1159,6 @@
       </div>
     </div>
     <div class="sheet-desc" id="modalDesc"></div>
-    <div class="modal-era-gallery" id="modalEraGallery" aria-label="Karriere-Stationen"></div>
     <div class="sheet-buttons">
       <div class="stream-grid-modal">
         <a class="btn-large btn-ytm-large" id="modalYtmLink" href="#" target="_blank" rel="noopener noreferrer">
@@ -1712,7 +1671,6 @@
       fetchOriginalCover(song);
     }
     document.getElementById("modalDate").textContent = `Erscheinungsdatum: ${song.displayDate}`;
-    renderModalEraGallery(song.year);
     document.getElementById("modalTitle").textContent = song.title;
     document.getElementById("modalAlbum").textContent = `Album / Veröffentlichung: ${song.album}`;
     document.getElementById("modalDesc").innerHTML = `${song.note}<br><span style="display:inline-block;margin-top:8px;color:var(--gold);font-weight:700;">📈 Chart-Info: ${song.chartDetail || song.chart}</span>`;
@@ -1774,7 +1732,6 @@
     });
 
     document.getElementById("resultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "Lied" : "Lieder"} angezeigt`;
-    renderCareerStrip();
     container.className = "song-list" + (state.view === "grid" ? " grid-mode" : "");
 
     if (filtered.length === 0) {
@@ -1802,10 +1759,7 @@
               ${renderCoverInner(song, true)}
             </div>
             <div class="song-info" onclick="openSongById(${song.id})">
-              <div class="card-era-mini">
-                <span class="card-mini-portrait" title="${getEraForYear(song.year).label}">${getCareerPortraitSVG(getEraForYear(song.year), "c" + song.id)}</span>
-                <span class="song-date" style="margin-bottom:0;">${song.displayDate}</span>
-              </div>
+              <div class="song-date">${song.displayDate}</div>
               <h2 class="song-title">${song.title}</h2>
               <div class="chart-badge ${song.chartLevel || "none"}">📈 ${song.chart || "—"}</div>
               <div class="song-album">${song.album}</div>
@@ -1853,95 +1807,6 @@
   };
 
   window.toggleFavorite = toggleFavorite;
-
-  const CAREER_ERAS = [
-    { id: "1970", year: "1974–79", label: "70er Debüt", filter: "1970", bg1: "#7c2d12", bg2: "#ea580c", ring: "#fde047", hair: "#451a03", suit: "#1e293b", mic: true },
-    { id: "1980", year: "1980–89", label: "80er Kult", filter: "1980", bg1: "#4c1d95", bg2: "#db2777", ring: "#38bdf8", hair: "#291509", suit: "#0f172a", mic: true },
-    { id: "1990", year: "1990–99", label: "90er Gold", filter: "1990", bg1: "#064e3b", bg2: "#0d9488", ring: "#fcd34d", hair: "#3f2e26", suit: "#111827", mic: false },
-    { id: "2000", year: "2000–09", label: "2000er Gala", filter: "2000", bg1: "#1e293b", bg2: "#475569", ring: "#f8fafc", hair: "#52525b", suit: "#090d16", mic: false },
-    { id: "2010", year: "2010–19", label: "2010er Platin", filter: "2010", bg1: "#881337", bg2: "#be123c", ring: "#fde68a", hair: "#a1a1aa", suit: "#18181b", mic: true },
-    { id: "2020", year: "2020–26", label: "2020er Kaiser", filter: "2020", bg1: "#172554", bg2: "#1d4ed8", ring: "#f59e0b", hair: "#d4d4d8", suit: "#0f172a", mic: true }
-  ];
-
-  function getEraForYear(year) {
-    if (year < 1980) return CAREER_ERAS[0];
-    if (year < 1990) return CAREER_ERAS[1];
-    if (year < 2000) return CAREER_ERAS[2];
-    if (year < 2010) return CAREER_ERAS[3];
-    if (year < 2020) return CAREER_ERAS[4];
-    return CAREER_ERAS[5];
-  }
-
-  function getCareerPortraitSVG(era, uid = "") {
-    const gradId = `eraGrad-${era.id}-${uid || "base"}`;
-    const cachedPhoto = safeStorageGet("rk_artist_portrait_v1", null);
-    const micSvg = era.mic
-      ? `<line x1="74" y1="68" x2="64" y2="54" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/><circle cx="63" cy="52" r="4.5" fill="#e2e8f0"/>`
-      : "";
-
-    const fallbackSvg = `
-      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="${era.bg1}"/>
-            <stop offset="100%" stop-color="${era.bg2}"/>
-          </linearGradient>
-        </defs>
-        <rect width="100" height="100" fill="url(#${gradId})"/>
-        <circle cx="50" cy="37" r="16.5" fill="#fde68a"/>
-        <path d="M33 34 C33 17, 67 17, 67 34 C64 25, 36 25, 33 34 Z" fill="${era.hair}"/>
-        <rect x="37.5" y="34" width="10.5" height="6.2" rx="2" fill="none" stroke="#1e293b" stroke-width="1.8"/>
-        <rect x="52" y="34" width="10.5" height="6.2" rx="2" fill="none" stroke="#1e293b" stroke-width="1.8"/>
-        <line x1="48" y1="37" x2="52" y2="37" stroke="#1e293b" stroke-width="1.8"/>
-        <path d="M21 95 C21 67, 79 67, 79 95 Z" fill="${era.suit}"/>
-        <polygon points="50,62 43,79 50,88 57,79" fill="#ffffff"/>
-        <polygon points="50,65 47.5,78 50,85 52.5,78" fill="${era.ring}"/>
-        ${micSvg}
-      </svg>
-    `;
-
-    if (cachedPhoto && (era.id === "2010" || era.id === "2020")) {
-      return `<img src="${cachedPhoto}" alt="Roland Kaiser ${era.label}" loading="lazy" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';" /><div style="display:none;width:100%;height:100%;">${fallbackSvg}</div>`;
-    }
-    return fallbackSvg;
-  }
-
-  function renderCareerStrip() {
-    const thumbsEl = document.getElementById("careerThumbs");
-    if (!thumbsEl) return;
-    thumbsEl.innerHTML = CAREER_ERAS.map(era => {
-      const isActive = state.filter === era.filter;
-      return `
-        <button type="button" class="career-thumb-btn ${isActive ? "active" : ""}" data-era-filter="${era.filter}" title="${era.year} – ${era.label}">
-          <div class="career-thumb-frame">${getCareerPortraitSVG(era, "strip")}</div>
-          <span>${era.year}</span>
-        </button>
-      `;
-    }).join("");
-
-    thumbsEl.querySelectorAll(".career-thumb-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const targetFilter = btn.dataset.eraFilter;
-        const chip = document.querySelector(`#filterBar .chip[data-filter="${targetFilter}"]`);
-        if (chip) chip.click();
-      });
-    });
-  }
-
-  function renderModalEraGallery(songYear) {
-    const galleryEl = document.getElementById("modalEraGallery");
-    if (!galleryEl) return;
-    const activeEra = getEraForYear(songYear);
-    galleryEl.innerHTML = CAREER_ERAS.map(era => {
-      const isCurrent = era.id === activeEra.id;
-      return `
-        <div class="modal-era-item ${isCurrent ? "current" : ""}">
-          <div class="modal-era-box">${getCareerPortraitSVG(era, "modal")}</div>
-          <span>${era.year}</span>
-        </div>
-      `;
-    }).join("");
-  }
 
   // Direkter HTML5-Audio-Player für 30-Sekunden-Hörproben im Browser
   const audioPlayer = new Audio();
