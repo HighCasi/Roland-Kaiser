@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0c1d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Roland Kaiser" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Roland Kaiser – Chronologische Diskografie & Musik-Archiv</title>
+  <style>
+    :root {
+      --bg-dark: #0f0c1d;
+      --bg-card: #19152e;
+      --bg-card-hover: #231e3f;
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.16);
+      --accent: #e11d48;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      line-height: 1.45;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 12, 29, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + var(--safe-top)) calc(16px + var(--safe-right)) 12px calc(16px + var(--safe-left));
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    /* Echtes Foto von Roland Kaiser oben links */
+    .brand-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--gold);
+      background: #1e1938;
+      box-shadow: 0 4px 14px rgba(245, 185, 66, 0.35);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .brand-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .brand-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn.primary {
+      background: var(--gold-soft);
+      border-color: rgba(245, 185, 66, 0.45);
+      color: var(--gold);
+    }
+
+    /* Search & Filter */
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .search-box input {
+      width: 100%;
+      height: 44px;
+      padding: 0 40px 0 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 16px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--gold);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 15px;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .filter-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .filter-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+
+    .chip.active {
+      background: var(--gold);
+      color: #0f0c1d;
+      border-color: var(--gold);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px calc(16px + var(--safe-right)) calc(96px + var(--safe-bottom)) calc(16px + var(--safe-left));
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 3px;
+      border: 1px solid var(--border);
+    }
+
+    .view-btn {
+      min-height: 34px;
+      padding: 0 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .view-btn.active {
+      background: var(--gold);
+      color: #0f0c1d;
+    }
+
+    /* Song List View */
+    .song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .song-list.grid-mode {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .song-list.grid-mode {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .song-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+    }
+
+    .song-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .song-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(245, 185, 66, 0.24);
+    }
+
+    .song-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .song-list.grid-mode .song-top {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+
+    .song-list.grid-mode .song-card {
+      padding: 10px;
+    }
+
+    .cover-wrap {
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+      cursor: pointer;
+      background: #120f24;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    }
+
+    .song-list.grid-mode .cover-wrap {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+
+    .cover-wrap img,
+    .cover-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    .hit-pill {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(15, 12, 29, 0.85);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.5);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .orig-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      background: rgba(15, 12, 29, 0.82);
+      color: #e2e8f0;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.18);
+      z-index: 2;
+    }
+
+    .song-info {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .song-date {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+    }
+
+    .song-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 4px 0;
+      line-height: 1.32;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .chart-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      line-height: 1.25;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .chart-badge.top1 {
+      background: rgba(245, 185, 66, 0.22);
+      color: #fde047;
+      border-color: rgba(245, 185, 66, 0.6);
+    }
+
+    .chart-badge.top10,
+    .chart-badge.top20 {
+      background: rgba(245, 185, 66, 0.14);
+      color: #f5b942;
+      border-color: rgba(245, 185, 66, 0.38);
+    }
+
+    .chart-badge.album {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    .chart-badge.none {
+      background: rgba(255, 255, 255, 0.05);
+      color: #94a3b8;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .song-album {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      white-space: normal;
+      overflow: visible;
+      text-overflow: unset;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .fav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      flex-shrink: 0;
+    }
+
+    .fav-btn.active {
+      color: #f43f5e;
+      border-color: rgba(244, 63, 94, 0.45);
+      background: rgba(244, 63, 94, 0.14);
+    }
+
+    .song-list.grid-mode .fav-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 3;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(15, 12, 29, 0.78);
+      backdrop-filter: blur(6px);
+      font-size: 15px;
+    }
+
+    .stream-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .stream-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .song-list.grid-mode .stream-label {
+      display: none;
+    }
+
+    .stream-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    @media (min-width: 520px) {
+      .stream-links {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 420px;
+      }
+    }
+
+    .song-list.grid-mode .stream-links {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: none;
+      gap: 5px;
+    }
+
+    .stream-btn {
+      height: 32px;
+      padding: 0 8px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .stream-btn:active {
+      transform: scale(0.96);
+    }
+
+    .stream-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .stream-btn.sp {
+      background: rgba(29, 185, 84, 0.16);
+      color: #4ade80;
+      border-color: rgba(29, 185, 84, 0.35);
+    }
+
+    .stream-btn.ytm {
+      background: rgba(255, 0, 51, 0.16);
+      color: #fda4af;
+      border-color: rgba(255, 0, 51, 0.35);
+    }
+
+    .stream-btn.amz {
+      background: rgba(0, 168, 225, 0.16);
+      color: #7dd3fc;
+      border-color: rgba(0, 168, 225, 0.35);
+    }
+
+    .stream-btn.yt {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .stream-btn.preview {
+      background: rgba(245, 185, 66, 0.16);
+      color: #fde047;
+      border-color: rgba(245, 185, 66, 0.42);
+    }
+
+    .stream-btn.preview.playing {
+      background: var(--gold);
+      color: #0f0c1d;
+      border-color: var(--gold);
+    }
+
+    .stream-btn.preview:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .mini-player-bar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(14px + var(--safe-bottom));
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 680px;
+      background: rgba(26, 22, 48, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 55;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .mini-player-bar.open {
+      display: flex;
+    }
+
+    .mini-player-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .mini-player-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .mini-player-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-player-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-sp-large {
+      background: #1db954;
+      color: #081c0f;
+    }
+
+    .btn-ytm-large {
+      background: #ff0033;
+      color: #ffffff;
+    }
+
+    .btn-amz-large {
+      background: #00a8e1;
+      color: #041d29;
+    }
+
+    .btn-yt-large {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid var(--border);
+    }
+
+    .stream-grid-modal {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 460px) {
+      .stream-grid-modal {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Timeline mode */
+    .timeline-year {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+
+    .timeline-year span {
+      background: var(--gold);
+      color: #0f0c1d;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .timeline-year::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* Bottom Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 12, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 720px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 20px;
+      }
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 540px;
+      background: #1a1630;
+      border-top: 1px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      padding: 12px 20px calc(24px + var(--safe-bottom)) 20px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      animation: slideUp 0.24s ease-out;
+    }
+
+    @media (min-width: 720px) {
+      .sheet {
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        padding: 24px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      margin: 0 auto 14px auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .sheet-cover {
+      width: 112px;
+      height: 112px;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #120f24;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+
+    .sheet-cover img,
+    .sheet-cover svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sheet-meta h2 {
+      margin: 4px 0;
+      font-size: 19px;
+      line-height: 1.28;
+    }
+
+    .sheet-meta p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .sheet-desc {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #e2e8f0;
+      margin-bottom: 16px;
+    }
+
+    .sheet-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-large {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-yt-large {
+      background: #ff0033;
+      color: #fff;
+    }
+
+    .btn-sec-large {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .install-card {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.16), rgba(225, 29, 72, 0.12));
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="title-row">
+      <div class="brand">
+        <div class="brand-avatar" id="headerAvatar" title="Roland Kaiser">
+          <!-- Echtes Foto von Roland Kaiser (wird automatisch über Wikimedia API & Apple Music Artist-Artwork geladen) -->
+          <img
+            id="rkAvatarImg"
+            alt="Roland Kaiser"
+            style="display:none;"
+          />
+          <svg id="rkAvatarFallback" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="rkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5b942"/>
+                <stop offset="100%" stop-color="#b45309"/>
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#rkGrad)"/>
+            <circle cx="50" cy="36" r="17" fill="#fde68a"/>
+            <path d="M34 32 C34 18, 66 18, 66 32 C64 25, 36 25, 34 32 Z" fill="#475569"/>
+            <rect x="38" y="33" width="10" height="6" rx="2" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+            <rect x="52" y="33" width="10" height="6" rx="2" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+            <line x1="48" y1="36" x2="52" y2="36" stroke="#1e293b" stroke-width="1.8"/>
+            <path d="M22 92 C22 66, 78 66, 78 92 Z" fill="#0f172a"/>
+            <polygon points="50,62 43,78 50,86 57,78" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Roland Kaiser</h1>
+          <p class="subtitle">Chronologische Diskografie & Original-Cover (1974–2026)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn primary" id="installHelpBtn" title="Als App auf dem Smartphone speichern">
+          <span>📲 App</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="search" id="searchInput" placeholder="Lied, Album oder Jahr suchen..." autocomplete="off" />
+      <button class="clear-search" id="clearSearch" aria-label="Suche löschen">✕</button>
+    </div>
+
+    <div class="filter-scroll" id="filterBar">
+      <button class="chip" id="sortBtn">⬆ 1974 → 2026</button>
+      <button class="chip active" data-filter="all">Alle Lieder</button>
+      <button class="chip" data-filter="hits">★ Top-Hits</button>
+      <button class="chip" data-filter="favs">♥ Merkliste (<span id="favCount">0</span>)</button>
+      <button class="chip" data-filter="1970">70er</button>
+      <button class="chip" data-filter="1980">80er</button>
+      <button class="chip" data-filter="1990">90er</button>
+      <button class="chip" data-filter="2000">2000er</button>
+      <button class="chip" data-filter="2010">2010er</button>
+      <button class="chip" data-filter="2020">2020er</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="stats-bar">
+    <span id="resultCount">71 Lieder angezeigt</span>
+    <div class="view-switch">
+      <button class="view-btn active" data-view="list">Liste</button>
+      <button class="view-btn" data-view="grid">Cover</button>
+      <button class="view-btn" data-view="timeline">Jahre</button>
+    </div>
+  </div>
+
+  <div class="song-list" id="songContainer"></div>
+</main>
+
+<!-- Mini Audio Preview Player -->
+<div class="mini-player-bar" id="miniPlayerBar" role="region" aria-label="Hörproben-Player">
+  <div class="mini-player-info">
+    <div class="mini-player-label" id="miniPlayerStatus">30-Sekunden-Hörprobe</div>
+    <div class="mini-player-title" id="miniPlayerTitle">—</div>
+  </div>
+  <div class="mini-player-controls">
+    <button class="icon-btn primary" id="miniPlayPauseBtn" style="min-height:36px;padding:0 12px;font-size:12px;">⏸ Pause</button>
+    <button class="icon-btn" id="miniStopBtn" style="min-height:36px;min-width:36px;padding:0;" aria-label="Schließen">✕</button>
+  </div>
+</div>
+
+<!-- Song Detail Bottom Sheet -->
+<div class="modal-backdrop" id="songModal">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-cover" id="modalCover"></div>
+      <div class="sheet-meta">
+        <div class="song-date" id="modalDate"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalAlbum"></p>
+      </div>
+    </div>
+    <div class="sheet-desc" id="modalDesc"></div>
+    <div class="sheet-buttons">
+      <div class="stream-grid-modal">
+        <a class="btn-large btn-sp-large" id="modalSpLink" href="#" target="_blank" rel="noopener noreferrer">
+          🎧 Spotify
+        </a>
+        <a class="btn-large btn-ytm-large" id="modalYtmLink" href="#" target="_blank" rel="noopener noreferrer">
+          🎵 YT Music
+        </a>
+        <a class="btn-large btn-amz-large" id="modalAmzLink" href="#" target="_blank" rel="noopener noreferrer">
+          🎶 Amazon Music
+        </a>
+      </div>
+      <button class="btn-large" id="modalPreviewBtn" style="background:var(--gold);color:#0f0c1d;">
+        🔊 30-Sek.-Hörprobe direkt abspielen
+      </button>
+      <a class="btn-large btn-yt-large" id="modalYtLink" href="#" target="_blank" rel="noopener noreferrer">
+        ▶ Musikvideo auf YouTube suchen
+      </a>
+      <button class="btn-large btn-sec-large" id="modalFavBtn">♥ Zur Merkliste hinzufügen</button>
+      <button class="btn-large btn-sec-large" id="modalShareBtn">📤 Lied teilen</button>
+      <button class="btn-large btn-sec-large" id="closeSongModal">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Install App Guide Modal -->
+<div class="modal-backdrop" id="installModal">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <h2 style="margin-top:0;font-size:19px;">📲 Auf dem Smartphone als App installieren</h2>
+    <div class="sheet-desc" style="line-height:1.6;">
+      <p style="margin-top:0;">Diese Datei prüft automatisch die Original-Single- und Album-Cover und funktioniert auch offline ohne Anmeldung:</p>
+      <p><strong>iPhone / iPad (Safari):</strong><br>
+      1. Öffne diese HTML-Datei in <strong>Safari</strong>.<br>
+      2. Tippe unten auf das <strong>Teilen-Symbol</strong> (Viereck mit Pfeil nach oben).<br>
+      3. Wähle <strong>„Zum Home-Bildschirm“</strong> und tippe auf <em>Hinzufügen</em>.</p>
+      <p style="margin-bottom:0;"><strong>Android (Chrome):</strong><br>
+      1. Öffne die Datei in <strong>Google Chrome</strong>.<br>
+      2. Tippe oben rechts auf das <strong>Drei-Punkte-Menü (⋮)</strong>.<br>
+      3. Wähle <strong>„App installieren“</strong> oder <strong>„Zum Startbildschirm zufügen“</strong>.</p>
+    </div>
+    <button class="btn-large btn-yt-large" id="closeInstallModal" style="background:var(--gold);color:#0f0c1d;">Verstanden</button>
+  </div>
+</div>
+
+<script>
+  // Mit exakten Suchbegriffen & strengen Match-Schlüsselwörtern, damit keine falschen Kompilationen oder Fremdkünstler geladen werden!
+  const SONGS = [
+    { id: 1, date: "1974-05-01", displayDate: "Mai 1974", year: 1974, title: "Was ist wohl aus ihr geworden", album: "Single-Debüt", matchTitle: "was ist wohl aus ihr geworden", matchAlbum: "was ist wohl aus ihr geworden", hit: false, note: "Allererste Single-Veröffentlichung von Roland Kaiser im Jahr 1974." , chart: "Ohne Single-Chartplatzierung", chartLevel: "none", chartDetail: "Debütsingle (1974) ohne offizielle Single-Chartnotierung."},
+    { id: 2, date: "1975-03-01", displayDate: "März 1975", year: 1975, title: "Eine Nacht, die man nie mehr vergessen kann", album: "Single", matchTitle: "eine nacht, die man nie mehr vergessen kann", matchAlbum: "eine nacht", hit: false, note: "Frühe Schlager-Single aus der Anfangszeit bei Hansa." , chart: "Ohne Single-Chartplatzierung", chartLevel: "none", chartDetail: "Frühe Single (1975) ohne offizielle Single-Chartnotierung."},
+    { id: 3, date: "1976-04-01", displayDate: "April 1976", year: 1976, title: "Verde – Frei – Das heißt allein", album: "Verde – Frei – Das heißt allein", matchTitle: "frei - das heißt allein", matchAlbum: "verde", hit: true, note: "Erster Chart-Erfolg mit der deutschen Version des Instrumental-Hits Verde." , chart: "DE #14", chartLevel: "top20", chartDetail: "Durchbruchshit 1976: Platz 14 in den deutschen Singlecharts."},
+    { id: 4, date: "1976-10-01", displayDate: "Oktober 1976", year: 1976, title: "Zwei Stunden nach Mitternacht", album: "Verde – Frei – Das heißt allein", matchTitle: "zwei stunden nach mitternacht", matchAlbum: "verde", hit: false, note: "Aus dem Debüt-Studioalbum von 1976." , chart: "Album: Verde – Frei – Das heißt allein", chartLevel: "album", chartDetail: "Album-Track vom Debütalbum Verde – Frei – Das heißt allein (1976)."},
+    { id: 5, date: "1977-08-01", displayDate: "August 1977", year: 1977, title: "Sieben Fässer Wein", album: "Nicht eine Stunde tut mir leid", matchTitle: "sieben fässer wein", matchAlbum: "nicht eine stunde tut mir leid", hit: true, note: "Großer Stimmungshit und erster Top-10-Erfolg in den deutschen Charts." , chart: "DE Top 10", chartLevel: "top10", chartDetail: "Erster Top-10-Hit in den deutschen Singlecharts (1977)."},
+    { id: 6, date: "1978-02-01", displayDate: "Februar 1978", year: 1978, title: "Amore mio (Amore mio, ich brauch’ dich)", album: "Nicht eine Stunde tut mir leid", matchTitle: "amore mio", matchAlbum: "nicht eine stunde tut mir leid", hit: true, note: "Romantischer Schlagerklassiker aus dem Jahr 1978." , chart: "Single-Klassiker (ohne Chart-Notierung)", chartLevel: "klassiker", chartDetail: "Bekannte Single von 1978 (ohne belegte Single-Chartnotierung)."},
+    { id: 7, date: "1978-09-01", displayDate: "September 1978", year: 1978, title: "Nicht eine Stunde tut mir leid", album: "Nicht eine Stunde tut mir leid", matchTitle: "nicht eine stunde tut mir leid", matchAlbum: "nicht eine stunde tut mir leid", hit: false, note: "Titeltrack des zweiten Studioalbums." , chart: "Album: Nicht eine Stunde tut mir leid", chartLevel: "album", chartDetail: "Titeltrack des Albums Nicht eine Stunde tut mir leid (1977/1978)."},
+    { id: 8, date: "1979-03-01", displayDate: "März 1979", year: 1979, title: "Schach matt", album: "Etwas von mir", matchTitle: "schach matt", matchAlbum: "etwas von mir", hit: true, note: "Beliebter Radio-Hit aus dem dritten Studioalbum Etwas von mir." , chart: "Radio-Klassiker (ohne Chart-Notierung)", chartLevel: "klassiker", chartDetail: "Beliebter Titel von 1979 (ohne belegte Single-Chartnotierung)."},
+    { id: 9, date: "1979-09-01", displayDate: "September 1979", year: 1979, title: "War das eine Nacht", album: "Etwas von mir", matchTitle: "war das eine nacht", matchAlbum: "etwas von mir", hit: false, note: "Späte 70er-Produktion mit typischem Discofox-Rhythmus." , chart: "Album: Etwas von mir", chartLevel: "album", chartDetail: "Titel aus dem Studioalbum Etwas von mir (1979)."},
+    { id: 10, date: "1980-02-01", displayDate: "Februar 1980", year: 1980, title: "Hier kriegt jeder sein Fett", album: "Santa Maria", matchTitle: "hier kriegt jeder sein fett", matchAlbum: "santa maria", hit: false, note: "Erschienen im Frühjahr 1980 vor dem großen Durchbruch." , chart: "Album: Santa Maria", chartLevel: "album", chartDetail: "Album-Track aus dem Erfolgsalbum Santa Maria (1980)."},
+    { id: 11, date: "1980-06-01", displayDate: "Juni 1980", year: 1980, title: "Santa Maria", album: "Santa Maria", matchTitle: "santa maria", matchAlbum: "santa maria", hit: true, note: "Nummer-1-Hit in Deutschland, Österreich, Belgien und den Niederlanden – sein größter Klassiker." , chart: "DE #1 · AT #3 · CH #5", chartLevel: "top1", chartDetail: "Nummer-1-Hit in Deutschland (5 Wochen Platz 1, 32 Wo.), AT #3, CH #5 (1980)."},
+    { id: 12, date: "1980-11-01", displayDate: "November 1980", year: 1980, title: "Extreme", album: "Santa Maria", matchTitle: "extreme", matchAlbum: "santa maria", hit: false, note: "Album-Track aus dem Platin-Album Santa Maria." , chart: "Album: Santa Maria", chartLevel: "album", chartDetail: "Titel aus dem Album Santa Maria (1980)."},
+    { id: 13, date: "1981-03-01", displayDate: "März 1981", year: 1981, title: "Lieb mich ein letztes Mal", album: "Dich zu lieben", matchTitle: "lieb mich ein letztes mal", matchAlbum: "dich zu lieben", hit: true, note: "Top-3-Hit in Deutschland im Frühjahr 1981." , chart: "DE Top 3", chartLevel: "top10", chartDetail: "Einer seiner höchsten Single-Chart-Erfolge in Deutschland (1981)."},
+    { id: 14, date: "1981-08-01", displayDate: "August 1981", year: 1981, title: "Dich zu lieben", album: "Dich zu lieben", matchTitle: "dich zu lieben", matchAlbum: "dich zu lieben", hit: true, note: "Einer der bekanntesten deutschen Schlager aller Zeiten (Platz 5 der Charts)." , chart: "DE Top 5 · Album DE #1 (Platin)", chartLevel: "top10", chartDetail: "Single-Klassiker (1981); gleichnamiges Album erreichte DE #1 und Platin."},
+    { id: 15, date: "1981-11-01", displayDate: "November 1981", year: 1981, title: "South of the Border", album: "Dich zu lieben", matchTitle: "south of the border", matchAlbum: "dich zu lieben", hit: false, note: "Englischsprachiger Titel auf dem Erfolgsalbum Dich zu lieben." , chart: "Album: Dich zu lieben (DE #1)", chartLevel: "album", chartDetail: "Album-Track von Dich zu lieben (DE #1, 36 Wo., Platin)."},
+    { id: 16, date: "1982-04-01", displayDate: "April 1982", year: 1982, title: "Wohin gehst du?", album: "In Gedanken bei dir", matchTitle: "wohin gehst du", matchAlbum: "in gedanken bei dir", hit: true, note: "Erfolgreiche Single aus dem Album In Gedanken bei dir." , chart: "Album: In Gedanken bei dir (DE #11)", chartLevel: "album", chartDetail: "Titel von 1982; Album In Gedanken bei dir erreichte DE #11 (22 Wo.)."},
+    { id: 17, date: "1982-09-01", displayDate: "September 1982", year: 1982, title: "Manchmal möchte ich schon mit dir", album: "In Gedanken bei dir", matchTitle: "manchmal möchte ich schon mit dir", matchAlbum: "in gedanken bei dir", hit: true, note: "Kult-Schlager mit augenzwinkerndem Text über heimliche Sehnsüchte." , chart: "Kult-Single (ohne Chart-Notierung)", chartLevel: "klassiker", chartDetail: "Bekannte Single von 1982 (ohne belegte Single-Chartnotierung)."},
+    { id: 18, date: "1983-04-01", displayDate: "April 1983", year: 1983, title: "Ich will dich", album: "Gefühle sind frei", matchTitle: "ich will dich", matchAlbum: "gefühle sind frei", hit: true, note: "Single-Auskopplung aus dem 1983er Studioalbum Gefühle sind frei." , chart: "Album: Gefühle sind frei (DE #13 · CH #10)", chartLevel: "album", chartDetail: "Single von 1983; Album erreichte DE #13 (Gold) und CH #10."},
+    { id: 19, date: "1983-09-01", displayDate: "September 1983", year: 1983, title: "Die Gefühle sind frei", album: "Gefühle sind frei", matchTitle: "die gefühle sind frei", matchAlbum: "gefühle sind frei", hit: true, note: "Zeitloser Tanzflächen-Klassiker aus dem Jahr 1983." , chart: "Album: Gefühle sind frei (DE #13 · CH #10)", chartLevel: "album", chartDetail: "Titeltrack von 1983; Album erreichte DE #13 (Gold) und CH #10."},
+    { id: 20, date: "1984-04-01", displayDate: "April 1984", year: 1984, title: "Es kann der Frömmste nicht in Frieden leben", album: "Ich fühl mich wohl in deinem Leben", matchTitle: "es kann der frömmste nicht in frieden leben", matchAlbum: "ich fühl mich wohl in deinem leben", hit: true, note: "Chart-Hit aus dem Frühjahr 1984." , chart: "Album: Ich fühl' mich wohl... (DE #10)", chartLevel: "album", chartDetail: "Titel von 1984; Album erreichte DE #10 (21 Wo.) und CH #21."},
+    { id: 21, date: "1984-09-01", displayDate: "September 1984", year: 1984, title: "Joana", album: "Ich fühl mich wohl in deinem Leben", matchTitle: "joana", matchAlbum: "ich fühl mich wohl in deinem leben", hit: true, note: "Absoluter Live- und Party-Klassiker, der bis heute auf keinem Konzert fehlt." , chart: "Live-Klassiker (ohne Chart-Notierung)", chartLevel: "klassiker", chartDetail: "Dauerbrenner von 1984 (ohne belegte Single-Chartnotierung)."},
+    { id: 22, date: "1985-03-01", displayDate: "März 1985", year: 1985, title: "Flieg mit mir zu den Sternen", album: "Herz über Kopf", matchTitle: "flieg mit mir zu den sternen", matchAlbum: "herz über kopf", hit: true, note: "80er-Synthesizer-Schlager aus dem Album Herz über Kopf." , chart: "Album: Herz über Kopf (DE #43)", chartLevel: "album", chartDetail: "Titel von 1985; Album Herz über Kopf erreichte DE #43 (13 Wo.)."},
+    { id: 23, date: "1985-09-01", displayDate: "September 1985", year: 1985, title: "Hier fing alles an", album: "Herz über Kopf", matchTitle: "hier fing alles an", matchAlbum: "herz über kopf", hit: false, note: "Melodische Ballade aus dem Jahr 1985." , chart: "Album: Herz über Kopf (DE #43)", chartLevel: "album", chartDetail: "Album-Track aus Herz über Kopf (1985, DE #43)."},
+    { id: 24, date: "1985-11-01", displayDate: "November 1985", year: 1985, title: "Amore, Amore", album: "Herz über Kopf", matchTitle: "amore, amore", matchAlbum: "herz über kopf", hit: false, note: "Italienisch angehauchter Titel von 1985." , chart: "Album: Herz über Kopf (DE #43)", chartLevel: "album", chartDetail: "Titel aus Herz über Kopf (1985, DE #43)."},
+    { id: 25, date: "1986-05-01", displayDate: "Mai 1986", year: 1986, title: "Midnight Lady (Einsam so wie ich)", album: "Die schönsten Liebeslieder der Welt", matchTitle: "midnight lady", matchAlbum: "die schönsten liebeslieder", hit: true, note: "Deutsche Version des Dieter-Bohlen-/Chris-Norman-Welthits." , chart: "Single-Klassiker (1986)", chartLevel: "klassiker", chartDetail: "Deutsche Version von Midnight Lady (1986)."},
+    { id: 26, date: "1986-10-01", displayDate: "Oktober 1986", year: 1986, title: "Sie lebt in dir", album: "Ich will dich ganz", matchTitle: "sie lebt in dir", matchAlbum: "ich will dich ganz", hit: false, note: "Single aus dem Studioalbum Ich will dich ganz." , chart: "Album: Ich will dich (DE #53)", chartLevel: "album", chartDetail: "Titel von 1986; Album erreichte DE #53 (5 Wo.)."},
+    { id: 27, date: "1987-04-01", displayDate: "April 1987", year: 1987, title: "Haut an Haut", album: "Auf dem Weg zu dir", matchTitle: "haut an haut", matchAlbum: "auf dem weg zu dir", hit: true, note: "Markante 80er-Produktion aus dem Album Auf dem Weg zu dir." , chart: "Album: Auf dem Weg zu dir (DE #37)", chartLevel: "album", chartDetail: "Titel von 1987; Album erreichte DE #37 (11 Wo.)."},
+    { id: 28, date: "1987-10-01", displayDate: "Oktober 1987", year: 1987, title: "Die Nacht von Casablanca", album: "Auf dem Weg zu dir", matchTitle: "die nacht von casablanca", matchAlbum: "auf dem weg zu dir", hit: false, note: "Exotisch angehauchter Titel aus dem Herbst 1987." , chart: "Album: Auf dem Weg zu dir (DE #37)", chartLevel: "album", chartDetail: "Album-Track von Auf dem Weg zu dir (1987, DE #37)."},
+    { id: 29, date: "1988-05-01", displayDate: "Mai 1988", year: 1988, title: "Ich glaub es geht schon wieder los", album: "Seitenblicke", matchTitle: "ich glaub es geht schon wieder los", matchAlbum: "seitenblicke", hit: true, note: "Kult-Hit mit hohem Wiedererkennungswert aus dem Album Seitenblicke." , chart: "Album: Seitenblicke (DE #33)", chartLevel: "album", chartDetail: "Single von 1988; Album Seitenblicke erreichte DE #33 (11 Wo.)."},
+    { id: 30, date: "1988-10-01", displayDate: "Oktober 1988", year: 1988, title: "Nachgefühl", album: "Seitenblicke", matchTitle: "nachgefühl", matchAlbum: "seitenblicke", hit: false, note: "Gefühlvolle Auskopplung aus Seitenblicke." , chart: "Album: Seitenblicke (DE #33)", chartLevel: "album", chartDetail: "Album-Track von Seitenblicke (1988, DE #33)."},
+    { id: 31, date: "1989-04-01", displayDate: "April 1989", year: 1989, title: "Jede Nacht hat deine Augen", album: "Frauen", matchTitle: "jede nacht hat deine augen", matchAlbum: "frauen", hit: true, note: "Single aus dem 1989er Album Frauen." , chart: "Album: Frauen", chartLevel: "album", chartDetail: "Single von 1989 aus dem Studioalbum Frauen."},
+    { id: 32, date: "1989-09-01", displayDate: "September 1989", year: 1989, title: "Im 5. Element", album: "Frauen", matchTitle: "im 5. element", matchAlbum: "frauen", hit: false, note: "Später 80er-Track aus dem Album Frauen." , chart: "Album: Frauen", chartLevel: "album", chartDetail: "Album-Track aus Frauen (1989)."},
+    { id: 33, date: "1990-05-01", displayDate: "Mai 1990", year: 1990, title: "Unbeschreiblich weiblich", album: "Herzzeit", matchTitle: "unbeschreiblich weiblich", matchAlbum: "herzzeit", hit: true, note: "Erfolgreicher Start in die 1990er Jahre." , chart: "Album: HerzZeit", chartLevel: "album", chartDetail: "Titel von 1990 aus dem Studioalbum HerzZeit."},
+    { id: 34, date: "1990-10-01", displayDate: "Oktober 1990", year: 1990, title: "Engel der Nacht", album: "Herzzeit", matchTitle: "engel der nacht", matchAlbum: "herzzeit", hit: false, note: "Aus dem Album Herzzeit von 1990." , chart: "Album: HerzZeit", chartLevel: "album", chartDetail: "Album-Track aus HerzZeit (1990)."},
+    { id: 35, date: "1991-04-01", displayDate: "April 1991", year: 1991, title: "Wind auf der Haut und Lisa", album: "Südlich von mir", matchTitle: "wind auf der haut und lisa", matchAlbum: "südlich von mir", hit: true, note: "Beliebter Sommer-Schlager aus dem Jahr 1991." , chart: "Album: Südlich von mir", chartLevel: "album", chartDetail: "Titel von 1991 aus dem Album Südlich von mir."},
+    { id: 36, date: "1991-09-01", displayDate: "September 1991", year: 1991, title: "Sag niemals nie", album: "Südlich von mir", matchTitle: "sag niemals nie", matchAlbum: "südlich von mir", hit: false, note: "Erschienen auf dem Studioalbum Südlich von mir." , chart: "Album: Südlich von mir", chartLevel: "album", chartDetail: "Album-Track aus Südlich von mir (1991/1992)."},
+    { id: 37, date: "1992-05-01", displayDate: "Mai 1992", year: 1992, title: "Südlich von mir", album: "Südlich von mir", matchTitle: "südlich von mir", matchAlbum: "südlich von mir", hit: true, note: "Titelgebender Hit mit mediterranem Flair." , chart: "Album: Südlich von mir", chartLevel: "album", chartDetail: "Titeltrack des Albums Südlich von mir (1992)."},
+    { id: 38, date: "1993-02-01", displayDate: "Februar 1993", year: 1993, title: "Lebenslänglich du", album: "Verrückt nach dir", matchTitle: "lebenslänglich du", matchAlbum: "verrückt nach dir", hit: true, note: "Erste Auskopplung aus dem 1993er Album Verrückt nach dir." , chart: "Album: Verrückt nach dir (DE #87)", chartLevel: "album", chartDetail: "Single von 1993; Album Verrückt nach dir erreichte DE #87 (4 Wo.)."},
+    { id: 39, date: "1993-08-01", displayDate: "August 1993", year: 1993, title: "Ganz oder gar nicht", album: "Verrückt nach dir", matchTitle: "ganz oder gar nicht", matchAlbum: "verrückt nach dir", hit: false, note: "Rockigerer Schlager-Sound aus dem Jahr 1993." , chart: "Album: Verrückt nach dir (DE #87)", chartLevel: "album", chartDetail: "Album-Track von Verrückt nach dir (1993, DE #87)."},
+    { id: 40, date: "1994-04-01", displayDate: "April 1994", year: 1994, title: "Und wer küsst mich?", album: "Heute und hier", matchTitle: "und wer küsst mich", matchAlbum: "heute und hier", hit: true, note: "Single-Hit aus dem Album Heute und hier." , chart: "Album: Heute und hier (DE #80)", chartLevel: "album", chartDetail: "Single von 1994; Album Heute und hier erreichte DE #80 (5 Wo.)."},
+    { id: 41, date: "1994-10-01", displayDate: "Oktober 1994", year: 1994, title: "Was wäre wenn", album: "Heute und hier", matchTitle: "was wäre wenn", matchAlbum: "heute und hier", hit: false, note: "Nachdenkliche Ballade aus dem Jahr 1994." , chart: "Album: Heute und hier (DE #80)", chartLevel: "album", chartDetail: "Album-Track von Heute und hier (1994, DE #80)."},
+    { id: 42, date: "1995-05-01", displayDate: "Mai 1995", year: 1995, title: "Alles was du willst", album: "Alles was du willst", matchTitle: "alles was du willst", matchAlbum: "alles was du willst", hit: true, note: "Titeltrack des 1995er Studioalbums." , chart: "Single (1995)", chartLevel: "klassiker", chartDetail: "Single-Veröffentlichung von 1995."},
+    { id: 43, date: "1996-04-01", displayDate: "April 1996", year: 1996, title: "Sag ihm, dass ich dich liebe", album: "Grenzenlos", matchTitle: "sag ihm, dass ich dich liebe", matchAlbum: "grenzenlos", hit: true, note: "Gefühlvolle Single aus dem Album Grenzenlos." , chart: "Album: Grenzenlos (DE #69)", chartLevel: "album", chartDetail: "Titel von 1996; Album Grenzenlos erreichte DE #69 (6 Wo.)."},
+    { id: 44, date: "1997-03-01", displayDate: "März 1997", year: 1997, title: "Der Hit-Mix", album: "Der Hit-Mix", matchTitle: "hit-mix", matchAlbum: "der hit-mix", hit: true, note: "Erfolgreiches Medley seiner größten Hits im 90er-Sound." , chart: "Single / Medley (1997)", chartLevel: "klassiker", chartDetail: "Hit-Medley-Veröffentlichung von 1997."},
+    { id: 45, date: "1998-05-01", displayDate: "Mai 1998", year: 1998, title: "Extreme (Neuaufnahme '98)", album: "Grenzenlos II", matchTitle: "extreme", matchAlbum: "grenzenlos", hit: false, note: "Neu interpretierte Version aus dem Jahr 1998." , chart: "Album: Grenzenlos II (DE #71)", chartLevel: "album", chartDetail: "Neuaufnahme von 1998; Album Grenzenlos II erreichte DE #71."},
+    { id: 46, date: "1999-04-01", displayDate: "April 1999", year: 1999, title: "Mitten im Paradies", album: "Mitten im Paradies", matchTitle: "mitten im paradies", matchAlbum: "mitten im paradies", hit: true, note: "Abschluss der 90er-Jahre mit dem Titeltrack Mitten im Paradies." , chart: "Album: Mitten im Leben", chartLevel: "album", chartDetail: "Titel aus dem Studioalbum Mitten im Leben (1999)."},
+    { id: 47, date: "2001-03-01", displayDate: "März 2001", year: 2001, title: "Alles auf Anfang", album: "Alles auf Anfang", matchTitle: "alles auf anfang", matchAlbum: "alles auf anfang", hit: true, note: "Neustart ins neue Jahrtausend mit modernisiertem Pop-Schlager." , chart: "Album: Alles auf Anfang (DE #73)", chartLevel: "album", chartDetail: "Titel von 2001; Album Alles auf Anfang erreichte DE #73."},
+    { id: 48, date: "2002-09-01", displayDate: "September 2002", year: 2002, title: "Ich hab dich 1000 Mal geliebt", album: "Zeitlos", matchTitle: "ich hab dich 1000 mal geliebt", matchAlbum: "zeitlos", hit: false, note: "Aus dem 2002er Studioalbum Zeitlos." , chart: "Album-Track (2002)", chartLevel: "album", chartDetail: "Titel aus dem Jahr 2002."},
+    { id: 49, date: "2003-05-01", displayDate: "Mai 2003", year: 2003, title: "Pure Lust am Leben", album: "Pure Lust am Leben", matchTitle: "pure lust am leben", matchAlbum: "pure lust am leben", hit: true, note: "Lebensbejahender Titeltrack aus dem Jahr 2003." , chart: "Album: Pure Lust (DE #68)", chartLevel: "album", chartDetail: "Titel von 2003; Album Pure Lust erreichte DE #68."},
+    { id: 50, date: "2004-09-01", displayDate: "September 2004", year: 2004, title: "Sehnsucht", album: "Sehnsucht", matchTitle: "sehnsucht", matchAlbum: "sehnsucht", hit: false, note: "Titeltrack des Albums Sehnsucht (2004)." , chart: "Album-Track (2004)", chartLevel: "album", chartDetail: "Titel aus dem Jahr 2004."},
+    { id: 51, date: "2006-05-01", displayDate: "Mai 2006", year: 2006, title: "Kinder ihrer Zeit", album: "Kinder ihrer Zeit", matchTitle: "kinder ihrer zeit", matchAlbum: "kinder ihrer zeit", hit: false, note: "Chanson-artiges Studioalbum von 2006." , chart: "Album: Kinder ihrer Zeit", chartLevel: "album", chartDetail: "Titel aus dem Studioalbum von 2006."},
+    { id: 52, date: "2007-04-01", displayDate: "April 2007", year: 2007, title: "Wir sind Sehnsucht", album: "Wir sind Sehnsucht", matchTitle: "wir sind sehnsucht", matchAlbum: "wir sind sehnsucht", hit: true, note: "Markante Single aus dem 2007er Album." , chart: "Album: Wir sind Sehnsucht (DE #14)", chartLevel: "album", chartDetail: "Titel von 2007/2009; Album Wir sind Sehnsucht erreichte DE #14 (7 Wo.)."},
+    { id: 53, date: "2009-02-01", displayDate: "Februar 2009", year: 2009, title: "Wir sind unbesiegbar", album: "Wir sind Sehnsucht (Edition)", matchTitle: "wir sind unbesiegbar", matchAlbum: "wir sind sehnsucht", hit: false, note: "Hymnischer Titel aus dem Jahr 2009." , chart: "Album: Wir sind Sehnsucht (DE #14)", chartLevel: "album", chartDetail: "Edition-Titel aus dem Umfeld von Wir sind Sehnsucht (2009, DE #14)."},
+    { id: 54, date: "2011-05-27", displayDate: "27. Mai 2011", year: 2011, title: "Alles ist möglich", album: "Alles ist möglich", matchTitle: "alles ist möglich", matchAlbum: "alles ist möglich", hit: true, note: "Emotionales Comeback-Album nach überstandener Lungentransplantation." , chart: "Album: Alles ist möglich (DE #16)", chartLevel: "album", chartDetail: "Titel von 2011; Album Alles ist möglich erreichte DE #16 (12 Wo.)."},
+    { id: 55, date: "2012-10-12", displayDate: "12. Oktober 2012", year: 2012, title: "Affäre", album: "Affäre", matchTitle: "affäre", matchAlbum: "affäre", hit: true, note: "Moderner Pop-Schlager aus dem 2012er Studioalbum." , chart: "Single / Album (2012)", chartLevel: "klassiker", chartDetail: "Single-Veröffentlichung von 2012."},
+    { id: 56, date: "2014-05-30", displayDate: "30. Mai 2014", year: 2014, title: "Warum hast du nicht nein gesagt (mit Maite Kelly)", album: "Seelenbahnen", matchTitle: "warum hast du nicht nein gesagt", matchAlbum: "seelenbahnen", hit: true, note: "Jahrhundert-Duett mit Maite Kelly, mehrfach mit Platin/Diamant ausgezeichnet und über 160 Mio. YouTube-Aufrufe." , chart: "Duett-Hit · Album DE #10 (Platin)", chartLevel: "top10", chartDetail: "Erfolgreiches Duett mit Maite Kelly (2014); Album Seelenbahnen DE #10 (Platin, 45 Wo.)."},
+    { id: 57, date: "2014-06-20", displayDate: "20. Juni 2014", year: 2014, title: "Sag bloß nicht Hello", album: "Seelenbahnen", matchTitle: "sag bloß nicht hello", matchAlbum: "seelenbahnen", hit: false, note: "Aus dem Platin-Album Seelenbahnen." , chart: "Album: Seelenbahnen (DE #10 · AT #33)", chartLevel: "album", chartDetail: "Titel aus Seelenbahnen (2014, DE #10 Platin, AT #33 Gold)."},
+    { id: 58, date: "2016-02-12", displayDate: "12. Februar 2016", year: 2016, title: "Kein Problem", album: "Auf den Kopf gestellt", matchTitle: "kein problem", matchAlbum: "auf den kopf gestellt", hit: true, note: "Erste Single aus dem Top-2-Album Auf den Kopf gestellt." , chart: "Album: Auf den Kopf gestellt (DE #2 · AT #5)", chartLevel: "album", chartDetail: "Single von 2016; Album erreichte DE #2 (Gold), AT #5 (Gold), CH #48."},
+    { id: 59, date: "2016-05-06", displayDate: "6. Mai 2016", year: 2016, title: "Das Beste am Leben", album: "Auf den Kopf gestellt", matchTitle: "das beste am leben", matchAlbum: "auf den kopf gestellt", hit: true, note: "Beliebter Konzert- und Radio-Hit aus dem Jahr 2016." , chart: "Album: Auf den Kopf gestellt (DE #2 · AT #5)", chartLevel: "album", chartDetail: "Titel von 2016; Album erreichte DE #2 (Gold, 27 Wo.) und AT #5 (Gold)."},
+    { id: 60, date: "2019-01-18", displayDate: "18. Januar 2019", year: 2019, title: "Stark", album: "Alles oder Dich", matchTitle: "stark", matchAlbum: "alles oder dich", hit: true, note: "Kraftvolle Vorab-Single aus dem Nummer-1-Album Alles oder Dich." , chart: "Album: Alles oder Dich (DE #2 · AT #2 · CH #4)", chartLevel: "album", chartDetail: "Single von 2019; Album erreichte DE #2 (Platin, 82 Wo.), AT #2, CH #4."},
+    { id: 61, date: "2019-03-15", displayDate: "15. März 2019", year: 2019, title: "Kurios", album: "Alles oder Dich", matchTitle: "kurios", matchAlbum: "alles oder dich", hit: true, note: "Mitreißender Up-Tempo-Hit aus dem Erfolgsalbum Alles oder Dich." , chart: "Album: Alles oder Dich (DE #2 · AT #2 · CH #4)", chartLevel: "album", chartDetail: "Single von 2019; Album erreichte DE #2 (Platin, 82 Wo.), AT #2, CH #4."},
+    { id: 62, date: "2019-06-14", displayDate: "14. Juni 2019", year: 2019, title: "Liebe kann uns retten", album: "Alles oder Dich", matchTitle: "liebe kann uns retten", matchAlbum: "alles oder dich", hit: false, note: "Emotionale Sommer-Single von 2019." , chart: "Album: Alles oder Dich (DE #2 · AT #2 · CH #4)", chartLevel: "album", chartDetail: "Single von 2019; Album erreichte DE #2 (Platin, 82 Wo.), AT #2, CH #4."},
+    { id: 63, date: "2022-06-17", displayDate: "17. Juni 2022", year: 2022, title: "Gegen die Liebe kommt man nicht an", album: "Perspektiven", matchTitle: "gegen die liebe kommt man nicht an", matchAlbum: "perspektiven", hit: true, note: "Lead-Single des Nummer-1-Albums Perspektiven (2022)." , chart: "Album: Perspektiven (DE #1 · AT #2 · CH #4)", chartLevel: "album", chartDetail: "Single von 2022; Album Perspektiven erreichte DE #1 (Platin, 77 Wo.)."},
+    { id: 64, date: "2022-09-02", displayDate: "2. September 2022", year: 2022, title: "Zuversicht", album: "Perspektiven", matchTitle: "zuversicht", matchAlbum: "perspektiven", hit: true, note: "Optimistische Hymne aus dem Album Perspektiven." , chart: "Album: Perspektiven (DE #1 · AT #2 · CH #4)", chartLevel: "album", chartDetail: "Titel von 2022; Album Perspektiven erreichte DE #1 (Platin, 77 Wo.)."},
+    { id: 65, date: "2022-11-11", displayDate: "11. November 2022", year: 2022, title: "Du, deine Freundin und ich", album: "Perspektiven", matchTitle: "du, deine freundin und ich", matchAlbum: "perspektiven", hit: false, note: "Typisch erzählerischer Roland-Kaiser-Song aus Perspektiven." , chart: "Album: Perspektiven (DE #1 · AT #2 · CH #4)", chartLevel: "album", chartDetail: "Titel von 2022; Album Perspektiven erreichte DE #1 (Platin, 77 Wo.)."},
+    { id: 66, date: "2024-03-08", displayDate: "8. März 2024", year: 2024, title: "Gut, dass ihr da seid", album: "50 Jahre – Alle Hits!", matchTitle: "gut, dass ihr da seid", matchAlbum: "50 jahre", hit: true, note: "Jubiläums-Hymne anlässlich des 50-jährigen Bühnenjubiläums 2024." , chart: "Jubiläums-Single (2024)", chartLevel: "klassiker", chartDetail: "Veröffentlicht zum 50-jährigen Jubiläum 2024."},
+    { id: 67, date: "2024-11-08", displayDate: "8. November 2024", year: 2024, title: "Ich werde da sein", album: "Marathon", matchTitle: "ich werde da sein", matchAlbum: "marathon", hit: true, note: "Vorab-Single aus dem Studioalbum Marathon." , chart: "Album: Marathon (DE #2 · AT #1 · CH #6)", chartLevel: "album", chartDetail: "Single von 2024; Album Marathon erreichte DE #2 (Gold), AT #1, CH #6."},
+    { id: 68, date: "2025-01-17", displayDate: "17. Januar 2025", year: 2025, title: "Achtung und Respekt", album: "Marathon", matchTitle: "achtung und respekt", matchAlbum: "marathon", hit: true, note: "Gesellschaftlich geprägte Single aus dem 2025er Album Marathon." , chart: "Album: Marathon (DE #2 · AT #1 · CH #6)", chartLevel: "album", chartDetail: "Single von 2025; Album Marathon erreichte DE #2 (Gold), AT #1, CH #6."},
+    { id: 69, date: "2025-02-07", displayDate: "7. Februar 2025", year: 2025, title: "Marathon", album: "Marathon", matchTitle: "marathon", matchAlbum: "marathon", hit: true, note: "Titeltrack des Studioalbums Marathon (2025)." , chart: "Album: Marathon (DE #2 · AT #1 · CH #6)", chartLevel: "album", chartDetail: "Titeltrack von 2025; Album Marathon erreichte DE #2 (Gold), AT #1, CH #6."},
+    { id: 70, date: "2025-05-16", displayDate: "16. Mai 2025", year: 2025, title: "Mein Geheimnis", album: "Marathon", matchTitle: "mein geheimnis", matchAlbum: "marathon", hit: false, note: "Frühsommer-Auskopplung aus Marathon." , chart: "Album: Marathon (DE #2 · AT #1 · CH #6)", chartLevel: "album", chartDetail: "Titel von 2025; Album Marathon erreichte DE #2 (Gold), AT #1, CH #6."},
+    { id: 71, date: "2026-02-20", displayDate: "20. Februar 2026", year: 2026, title: "Noch einmal mit dir", album: "Single 2026", matchTitle: "noch einmal mit dir", matchAlbum: "noch einmal mit dir", hit: true, note: "Aktuelle Single-Veröffentlichung aus dem Jahr 2026." , chart: "Single 2026", chartLevel: "klassiker", chartDetail: "Single-Veröffentlichung aus dem Jahr 2026."}
+  ];
+
+  // Sicherer Speicher-Zugriff (Version v2 bereinigt falsche Alt-Cover aus v1)
+  function safeStorageGet(key, fallback) {
+    try {
+      const val = window.localStorage ? window.localStorage.getItem(key) : null;
+      return val ? JSON.parse(val) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function safeStorageSet(key, value) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      }
+    } catch (e) {}
+  }
+
+  const coverCache = safeStorageGet("rk_verified_covers_v2", {});
+  const previewCache = safeStorageGet("rk_verified_previews_v1", {});
+  const pendingFetches = {};
+
+  function saveCoverCache() {
+    safeStorageSet("rk_verified_covers_v2", coverCache);
+  }
+
+  function savePreviewCache() {
+    safeStorageSet("rk_verified_previews_v1", previewCache);
+  }
+
+  function normalizeText(str) {
+    return (str || "")
+      .toLowerCase()
+      .replace(/[’'`´]/g, "'")
+      .replace(/[^\w\säöüß'-]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function wrapCoverTitle(text, maxCharsPerLine = 22) {
+    const words = text.split(" ");
+    const lines = [];
+    let currentLine = "";
+
+    for (const word of words) {
+      if ((currentLine + (currentLine ? " " : "") + word).length <= maxCharsPerLine) {
+        currentLine += (currentLine ? " " : "") + word;
+      } else {
+        if (currentLine) lines.push(currentLine);
+        currentLine = word;
+      }
+    }
+    if (currentLine) lines.push(currentLine);
+    return lines;
+  }
+
+  function escapeXml(str) {
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function getFallbackCoverSVG(song) {
+    let bg1 = "#1e1b4b", bg2 = "#312e81", ring = "#f5b942", label = "70s VINYL";
+    if (song.year >= 1974 && song.year <= 1979) {
+      bg1 = "#7c2d12"; bg2 = "#ea580c"; ring = "#fde047"; label = "70s HANSA";
+    } else if (song.year >= 1980 && song.year <= 1989) {
+      bg1 = "#4c1d95"; bg2 = "#db2777"; ring = "#38bdf8"; label = "80s KULT";
+    } else if (song.year >= 1990 && song.year <= 1999) {
+      bg1 = "#064e3b"; bg2 = "#0d9488"; ring = "#fcd34d"; label = "90s GOLD";
+    } else if (song.year >= 2000 && song.year <= 2009) {
+      bg1 = "#1e293b"; bg2 = "#475569"; ring = "#f8fafc"; label = "2000s";
+    } else if (song.year >= 2010 && song.year <= 2019) {
+      bg1 = "#881337"; bg2 = "#be123c"; ring = "#fde68a"; label = "PLATIN";
+    } else {
+      bg1 = "#172554"; bg2 = "#1d4ed8"; ring = "#f59e0b"; label = "DELUXE";
+    }
+
+    const lines = wrapCoverTitle(song.title, 22);
+    const fontSize = lines.length > 2 ? 10.5 : 12;
+    const lineHeight = lines.length > 2 ? 12.5 : 14;
+    const startY = 172 - (lines.length - 1) * lineHeight;
+    const artistY = startY - 15;
+
+    const tspans = lines.map((line, idx) =>
+      `<tspan x="14" dy="${idx === 0 ? 0 : lineHeight}">${escapeXml(line)}</tspan>`
+    ).join("");
+
+    return `
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g-${song.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="200" fill="url(#g-${song.id})"/>
+        <circle cx="155" cy="52" r="54" fill="rgba(10,10,15,0.55)" stroke="${ring}" stroke-width="2" stroke-opacity="0.45"/>
+        <circle cx="155" cy="52" r="16" fill="${ring}" fill-opacity="0.85"/>
+        <circle cx="155" cy="52" r="4.5" fill="#0f0c1d"/>
+        <rect x="14" y="14" width="70" height="20" rx="10" fill="rgba(0,0,0,0.45)"/>
+        <text x="49" y="27" text-anchor="middle" fill="${ring}" font-family="sans-serif" font-size="9" font-weight="700">${song.year} • ${label}</text>
+        <text x="14" y="${artistY}" fill="#ffffff" font-family="sans-serif" font-size="11" font-weight="800" opacity="0.95">ROLAND KAISER</text>
+        <text x="14" y="${startY}" fill="${ring}" font-family="sans-serif" font-size="${fontSize}" font-weight="700">${tspans}</text>
+        <text x="14" y="189" fill="rgba(255,255,255,0.8)" font-family="sans-serif" font-size="9.5">${song.displayDate}</text>
+      </svg>
+    `;
+  }
+
+  function fetchViaJsonp(url) {
+    return new Promise((resolve) => {
+      const cbName = "rk_cb_" + Math.random().toString(36).slice(2, 10);
+      const script = document.createElement("script");
+      const timer = setTimeout(() => {
+        cleanup();
+        resolve(null);
+      }, 6500);
+
+      function cleanup() {
+        clearTimeout(timer);
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[cbName] = function(data) {
+        cleanup();
+        resolve(data);
+      };
+
+      script.onerror = function() {
+        cleanup();
+        resolve(null);
+      };
+
+      const sep = url.includes("?") ? "&" : "?";
+      script.src = url + sep + "callback=" + cbName;
+      document.head.appendChild(script);
+    });
+  }
+
+  // Lädt das echte Foto von Roland Kaiser für oben links (Wikimedia API -> offizielles Artist-Cover als Backup)
+  async function loadRolandKaiserPortrait() {
+    const imgEl = document.getElementById("rkAvatarImg");
+    const fbEl = document.getElementById("rkAvatarFallback");
+    const cachedPortrait = safeStorageGet("rk_artist_portrait_v1", null);
+
+    function showPortrait(src) {
+      if (!imgEl || !src) return;
+      imgEl.onload = function() {
+        imgEl.style.display = "block";
+        if (fbEl) fbEl.style.display = "none";
+      };
+      imgEl.onerror = function() {
+        imgEl.style.display = "none";
+        if (fbEl) fbEl.style.display = "block";
+      };
+      imgEl.src = src;
+    }
+
+    if (cachedPortrait) {
+      showPortrait(cachedPortrait);
+      return;
+    }
+
+    // 1. Offizielle Wikipedia/Wikimedia Commons API für das Portraitfoto von Roland Kaiser
+    const wikiUrl = "https://de.wikipedia.org/w/api.php?action=query&titles=Roland_Kaiser&prop=pageimages&format=json&pithumbsize=300";
+    const wikiData = await fetchViaJsonp(wikiUrl);
+    if (wikiData && wikiData.query && wikiData.query.pages) {
+      const pages = Object.values(wikiData.query.pages);
+      if (pages[0] && pages[0].thumbnail && pages[0].thumbnail.source) {
+        const photoUrl = pages[0].thumbnail.source;
+        safeStorageSet("rk_artist_portrait_v1", photoUrl);
+        showPortrait(photoUrl);
+        return;
+      }
+    }
+
+    // 2. Backup: Offizielles Roland Kaiser Portrait-Cover von Apple Music (Album "Perspektiven" / "Marathon")
+    const appleUrl = "https://itunes.apple.com/search?term=Roland+Kaiser+Perspektiven&country=DE&media=music&entity=album&limit=5";
+    const appleData = await fetchViaJsonp(appleUrl);
+    if (appleData && Array.isArray(appleData.results)) {
+      const match = appleData.results.find(r =>
+        normalizeText(r.artistName) === "roland kaiser" &&
+        normalizeText(r.collectionName).includes("perspektiven")
+      );
+      if (match && match.artworkUrl100) {
+        const artUrl = match.artworkUrl100.replace("100x100bb", "300x300bb");
+        safeStorageSet("rk_artist_portrait_v1", artUrl);
+        showPortrait(artUrl);
+      }
+    }
+  }
+
+  // Bewertungs- & Prüfalgorithmus für exakt passende Original-Cover (keine Fremd-Sampler oder falschen Titel!)
+  function scoreTrackMatch(result, song) {
+    const artist = normalizeText(result.artistName);
+    const track = normalizeText(result.trackName);
+    const collection = normalizeText(result.collectionName);
+
+    // Zwingend Roland Kaiser als Hauptinterpret (verhindert Karaoke-, Cover- oder Fremd-Interpreten!)
+    if (!artist.includes("roland kaiser")) return -1000;
+    if (artist.includes("karaoke") || artist.includes("tribute") || artist.includes("party")) return -1000;
+    if (collection.includes("karaoke") || collection.includes("ballermann") || collection.includes("apres ski") || collection.includes("aprés ski")) return -1000;
+
+    const targetTitle = normalizeText(song.matchTitle || song.title);
+    const targetAlbum = normalizeText(song.matchAlbum || song.album);
+
+    // Titel muss exakt übereinstimmen oder direkt am Anfang stehen (z.B. "Santa Maria" oder "Santa Maria (Single Version)")
+    const titleExact = track === targetTitle;
+    const titleStarts = track.startsWith(targetTitle + " ") || track.startsWith(targetTitle + " (") || track.startsWith(targetTitle + " -");
+    const titleContains = track.includes(targetTitle);
+
+    if (!titleExact && !titleStarts && !titleContains) return -500;
+
+    let score = 0;
+    if (titleExact) score += 120;
+    else if (titleStarts) score += 95;
+    else if (titleContains) score += 60;
+
+    // Bonus für das Original-Studioalbum oder Original-Single
+    if (targetAlbum && collection.includes(targetAlbum)) {
+      score += 150;
+    }
+
+    // Abzug für generische Best-Of-Sampler, damit Original-Alben bevorzugt werden
+    if (
+      collection.includes("best of") ||
+      collection.includes("alles o.k.") ||
+      collection.includes("greatest hits") ||
+      collection.includes("super hits") ||
+      collection.includes("gold") ||
+      collection.includes("my star") ||
+      collection.includes("kult")
+    ) {
+      score -= 45;
+    }
+
+    // Bonus wenn Veröffentlichungsjahr nahe am Originaljahr liegt
+    if (result.releaseDate) {
+      const relYear = parseInt(result.releaseDate.slice(0, 4), 10);
+      if (Math.abs(relYear - song.year) <= 1) score += 50;
+    }
+
+    return score;
+  }
+
+  async function fetchOriginalCover(song) {
+    if (coverCache[song.id]) return coverCache[song.id];
+    if (pendingFetches[song.id]) return pendingFetches[song.id];
+
+    const queryTitle = song.matchTitle || song.title;
+    const url = `https://itunes.apple.com/search?term=${encodeURIComponent("Roland Kaiser " + queryTitle)}&country=DE&media=music&entity=song&limit=15`;
+
+    pendingFetches[song.id] = fetchViaJsonp(url)
+      .then(data => {
+        if (data && Array.isArray(data.results) && data.results.length > 0) {
+          let bestResult = null;
+          let bestScore = 0;
+
+          for (const item of data.results) {
+            const s = scoreTrackMatch(item, song);
+            if (s > bestScore) {
+              bestScore = s;
+              bestResult = item;
+            }
+          }
+
+          // Nur übernehmen, wenn ein echter, verifizierter Treffer vorliegt (sonst sauberes Ära-Cover statt falschem Bild!)
+          if (bestResult && bestScore >= 70) {
+            if (bestResult.previewUrl) {
+              previewCache[song.id] = bestResult.previewUrl;
+              savePreviewCache();
+              updatePreviewButtonsForSong(song.id);
+            }
+            if (bestResult.artworkUrl100) {
+              const highRes = bestResult.artworkUrl100.replace("100x100bb", "600x600bb");
+              coverCache[song.id] = highRes;
+              saveCoverCache();
+              applyCoverToDom(song.id, highRes);
+              return highRes;
+            }
+          }
+        }
+        return null;
+      })
+      .catch(() => null)
+      .finally(() => {
+        delete pendingFetches[song.id];
+      });
+
+    return pendingFetches[song.id];
+  }
+
+  function applyCoverToDom(songId, artworkUrl) {
+    document.querySelectorAll(`.cover-wrap[data-song-id="${songId}"]`).forEach(wrap => {
+      const img = wrap.querySelector("img.orig-cover-img");
+      const fb = wrap.querySelector(".cover-fallback");
+      const badge = wrap.querySelector(".orig-badge");
+      if (img) {
+        img.src = artworkUrl;
+        img.style.display = "block";
+      }
+      if (fb) fb.style.display = "none";
+      if (badge) badge.style.display = "inline-block";
+    });
+
+    if (state.selectedSong && state.selectedSong.id === songId) {
+      const modalImg = document.querySelector("#modalCover img.orig-cover-img");
+      const modalFb = document.querySelector("#modalCover .cover-fallback");
+      if (modalImg) {
+        modalImg.src = artworkUrl;
+        modalImg.style.display = "block";
+      }
+      if (modalFb) modalFb.style.display = "none";
+    }
+  }
+
+  function renderCoverInner(song, showBadge = true) {
+    const cachedUrl = coverCache[song.id];
+    const badgeHtml = showBadge
+      ? `<span class="orig-badge" style="display:${cachedUrl ? "inline-block" : "none"};">ORIGINAL</span>`
+      : "";
+    return `
+      <img
+        class="orig-cover-img"
+        src="${cachedUrl || ""}"
+        alt="Originalcover: Roland Kaiser – ${song.title}"
+        loading="lazy"
+        style="display:${cachedUrl ? "block" : "none"};"
+        onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='block';"
+      />
+      <div class="cover-fallback" style="display:${cachedUrl ? "none" : "block"};">
+        ${getFallbackCoverSVG(song)}
+      </div>
+      ${badgeHtml}
+    `;
+  }
+
+  function getStreamingUrls(song) {
+    const cleanTitle = (song.matchTitle || song.title)
+      .replace(/\s*\([^)]*\)/g, "")
+      .replace(/[–—-]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const q = encodeURIComponent(`Roland Kaiser ${cleanTitle}`);
+    return {
+      spotify: `https://open.spotify.com/search/${q}`,
+      ytMusic: `https://music.youtube.com/search?q=${q}`,
+      amazonMusic: `https://music.amazon.de/search/${q}`,
+      youtube: `https://www.youtube.com/results?search_query=${encodeURIComponent("Roland Kaiser " + song.title)}`
+    };
+  }
+
+  // App State
+  let state = {
+    sortAsc: true,
+    filter: "all",
+    search: "",
+    view: "list",
+    favorites: safeStorageGet("rk_favs_v1", []),
+    selectedSong: null
+  };
+
+  function saveFavorites() {
+    safeStorageSet("rk_favs_v1", state.favorites);
+    const favEl = document.getElementById("favCount");
+    if (favEl) favEl.textContent = state.favorites.length;
+  }
+
+  function toggleFavorite(id, event) {
+    if (event) event.stopPropagation();
+    const idx = state.favorites.indexOf(id);
+    if (idx === -1) {
+      state.favorites.push(id);
+    } else {
+      state.favorites.splice(idx, 1);
+    }
+    saveFavorites();
+    render();
+    if (state.selectedSong && state.selectedSong.id === id) {
+      updateModalFavButton(id);
+    }
+  }
+
+  function updateModalFavButton(id) {
+    const btn = document.getElementById("modalFavBtn");
+    const isFav = state.favorites.includes(id);
+    btn.textContent = isFav ? "💔 Aus Merkliste entfernen" : "♥ Zur Merkliste hinzufügen";
+  }
+
+  function openSongModal(song) {
+    state.selectedSong = song;
+    document.getElementById("modalCover").innerHTML = renderCoverInner(song, false);
+    if (!coverCache[song.id]) {
+      fetchOriginalCover(song);
+    }
+    document.getElementById("modalDate").textContent = `Erscheinungsdatum: ${song.displayDate}`;
+    document.getElementById("modalTitle").textContent = song.title;
+    document.getElementById("modalAlbum").textContent = `Album / Veröffentlichung: ${song.album}`;
+    document.getElementById("modalDesc").innerHTML = `${song.note}<br><span style="display:inline-block;margin-top:8px;color:var(--gold);font-weight:700;">📈 Chart-Info: ${song.chartDetail || song.chart}</span>`;
+    const links = getStreamingUrls(song);
+    document.getElementById("modalSpLink").href = links.spotify;
+    document.getElementById("modalYtmLink").href = links.ytMusic;
+    document.getElementById("modalAmzLink").href = links.amazonMusic;
+    document.getElementById("modalYtLink").href = links.youtube;
+    updateModalPreviewButton(song.id);
+    updateModalFavButton(song.id);
+    document.getElementById("songModal").classList.add("open");
+  }
+
+  function closeSongModal() {
+    document.getElementById("songModal").classList.remove("open");
+    state.selectedSong = null;
+  }
+
+  let coverObserver = null;
+  if ("IntersectionObserver" in window) {
+    coverObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = parseInt(entry.target.dataset.songId, 10);
+          const song = SONGS.find(s => s.id === id);
+          if (song && !coverCache[song.id]) {
+            fetchOriginalCover(song);
+          }
+          coverObserver.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "250px" });
+  }
+
+  function render() {
+    const container = document.getElementById("songContainer");
+    if (!container) return;
+    const q = state.search.trim().toLowerCase();
+
+    let filtered = SONGS.filter(song => {
+      if (state.filter === "hits" && !song.hit) return false;
+      if (state.filter === "favs" && !state.favorites.includes(song.id)) return false;
+      if (["1970", "1980", "1990", "2000", "2010", "2020"].includes(state.filter)) {
+        const decade = parseInt(state.filter, 10);
+        if (song.year < decade || song.year > decade + 9) return false;
+      }
+      if (q) {
+        const match =
+          song.title.toLowerCase().includes(q) ||
+          song.album.toLowerCase().includes(q) ||
+          String(song.year).includes(q) ||
+          song.displayDate.toLowerCase().includes(q);
+        if (!match) return false;
+      }
+      return true;
+    });
+
+    filtered.sort((a, b) => {
+      return state.sortAsc ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date);
+    });
+
+    document.getElementById("resultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "Lied" : "Lieder"} angezeigt`;
+    container.className = "song-list" + (state.view === "grid" ? " grid-mode" : "");
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="empty-state">Keine Lieder für diese Auswahl gefunden.</div>`;
+      return;
+    }
+
+    let html = "";
+    let lastYear = null;
+
+    filtered.forEach(song => {
+      if (state.view === "timeline" && song.year !== lastYear) {
+        lastYear = song.year;
+        html += `<div class="timeline-year"><span>${song.year}</span></div>`;
+      }
+
+      const isFav = state.favorites.includes(song.id);
+      const links = getStreamingUrls(song);
+
+      html += `
+        <article class="song-card" data-id="${song.id}">
+          <div class="song-top">
+            <div class="cover-wrap" data-song-id="${song.id}" onclick="openSongById(${song.id})">
+              ${song.hit ? `<span class="hit-pill">★ HIT</span>` : ""}
+              ${renderCoverInner(song, true)}
+            </div>
+            <div class="song-info" onclick="openSongById(${song.id})">
+              <div class="song-date">${song.displayDate}</div>
+              <h2 class="song-title">${song.title}</h2>
+              <div class="chart-badge ${song.chartLevel || "none"}">📈 ${song.chart || "—"}</div>
+              <div class="song-album">${song.album}</div>
+            </div>
+            <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavorite(${song.id}, event)" aria-label="Merken">
+              ${isFav ? "♥" : "♡"}
+            </button>
+          </div>
+          <div class="stream-bar">
+            <span class="stream-label">Anhören:</span>
+            <div class="stream-links">
+              <button type="button" class="stream-btn preview ${playingSongId === song.id && !audioPlayer.paused ? "playing" : ""}" data-preview-id="${song.id}" onclick="toggleSongPreview(${song.id}, event)" title="30-Sekunden-Hörprobe direkt im Browser abspielen" aria-label="Hörprobe">
+                ${playingSongId === song.id && !audioPlayer.paused ? "⏸ Stopp" : "🔊 Hörprobe"}
+              </button>
+              <a class="stream-btn sp" href="${links.spotify}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Auf Spotify suchen" aria-label="Spotify">
+                Spotify
+              </a>
+              <a class="stream-btn ytm" href="${links.ytMusic}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Auf YouTube Music suchen" aria-label="YouTube Music">
+                YT Music
+              </a>
+              <a class="stream-btn yt" href="${links.youtube}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="YouTube-Video suchen" aria-label="YouTube Video">
+                ▶ YouTube
+              </a>
+            </div>
+          </div>
+        </article>
+      `;
+    });
+
+    container.innerHTML = html;
+
+    container.querySelectorAll(".cover-wrap[data-song-id]").forEach(el => {
+      const id = parseInt(el.dataset.songId, 10);
+      if (!coverCache[id]) {
+        if (coverObserver) {
+          coverObserver.observe(el);
+        } else {
+          const song = SONGS.find(s => s.id === id);
+          if (song) fetchOriginalCover(song);
+        }
+      }
+    });
+  }
+
+  window.openSongById = function(id) {
+    const song = SONGS.find(s => s.id === id);
+    if (song) openSongModal(song);
+  };
+
+  window.toggleFavorite = toggleFavorite;
+
+  // Direkter HTML5-Audio-Player für 30-Sekunden-Hörproben im Browser
+  const audioPlayer = new Audio();
+  audioPlayer.preload = "none";
+  let playingSongId = null;
+
+  function updateAllPreviewButtons() {
+    document.querySelectorAll("button[data-preview-id]").forEach(btn => {
+      const id = parseInt(btn.dataset.previewId, 10);
+      const isPlaying = playingSongId === id && !audioPlayer.paused;
+      btn.classList.toggle("playing", isPlaying);
+      btn.textContent = isPlaying ? "⏸ Stopp" : "🔊 Hörprobe";
+    });
+    if (state.selectedSong) {
+      updateModalPreviewButton(state.selectedSong.id);
+    }
+    const playPauseBtn = document.getElementById("miniPlayPauseBtn");
+    const statusEl = document.getElementById("miniPlayerStatus");
+    if (playPauseBtn) {
+      playPauseBtn.textContent = audioPlayer.paused ? "▶ Weiter" : "⏸ Pause";
+    }
+    if (statusEl && playingSongId) {
+      statusEl.textContent = audioPlayer.paused ? "Pausiert (30-Sek.-Hörprobe)" : "Läuft direkt im Browser (30-Sek.-Hörprobe)";
+    }
+  }
+
+  function updatePreviewButtonsForSong(songId) {
+    document.querySelectorAll(`button[data-preview-id="${songId}"]`).forEach(btn => {
+      const isPlaying = playingSongId === songId && !audioPlayer.paused;
+      btn.classList.toggle("playing", isPlaying);
+      btn.textContent = isPlaying ? "⏸ Stopp" : "🔊 Hörprobe";
+    });
+    if (state.selectedSong && state.selectedSong.id === songId) {
+      updateModalPreviewButton(songId);
+    }
+  }
+
+  function updateModalPreviewButton(songId) {
+    const btn = document.getElementById("modalPreviewBtn");
+    if (!btn) return;
+    const isPlaying = playingSongId === songId && !audioPlayer.paused;
+    btn.textContent = isPlaying ? "⏸ Hörprobe pausieren" : "🔊 30-Sek.-Hörprobe direkt abspielen";
+  }
+
+  async function toggleSongPreview(songId, event) {
+    if (event) event.stopPropagation();
+    const song = SONGS.find(s => s.id === songId);
+    if (!song) return;
+
+    // Wenn genau dieses Lied schon läuft -> pausieren / fortsetzen
+    if (playingSongId === songId) {
+      if (audioPlayer.paused) {
+        try {
+          await audioPlayer.play();
+        } catch (e) {}
+      } else {
+        audioPlayer.pause();
+      }
+      updateAllPreviewButtons();
+      return;
+    }
+
+    // Ladestatus anzeigen
+    document.querySelectorAll(`button[data-preview-id="${songId}"]`).forEach(btn => {
+      btn.textContent = "⏳ Lädt...";
+    });
+    if (state.selectedSong && state.selectedSong.id === songId) {
+      const mBtn = document.getElementById("modalPreviewBtn");
+      if (mBtn) mBtn.textContent = "⏳ Hörprobe wird geladen...";
+    }
+
+    let url = previewCache[songId];
+    if (!url) {
+      await fetchOriginalCover(song);
+      url = previewCache[songId];
+    }
+
+    if (!url) {
+      updateAllPreviewButtons();
+      alert("Für diesen Titel stellt Apple Music/iTunes leider keine 30-Sekunden-Hörprobe bereit. Nutze alternativ den YouTube- oder Spotify-Button.");
+      return;
+    }
+
+    playingSongId = songId;
+    audioPlayer.src = url;
+    document.getElementById("miniPlayerTitle").textContent = `${song.title} (${song.year})`;
+    document.getElementById("miniPlayerBar").classList.add("open");
+
+    try {
+      await audioPlayer.play();
+    } catch (e) {
+      alert("Die Wiedergabe wurde vom Browser blockiert. Bitte tippe erneut auf Hörprobe.");
+    }
+    updateAllPreviewButtons();
+  }
+
+  function stopSongPreview() {
+    audioPlayer.pause();
+    audioPlayer.currentTime = 0;
+    playingSongId = null;
+    document.getElementById("miniPlayerBar").classList.remove("open");
+    updateAllPreviewButtons();
+  }
+
+  audioPlayer.addEventListener("ended", () => {
+    stopSongPreview();
+  });
+
+  audioPlayer.addEventListener("pause", updateAllPreviewButtons);
+  audioPlayer.addEventListener("play", updateAllPreviewButtons);
+
+  window.toggleSongPreview = toggleSongPreview;
+
+  function initApp() {
+    loadRolandKaiserPortrait();
+
+    document.getElementById("sortBtn").addEventListener("click", () => {
+      state.sortAsc = !state.sortAsc;
+      document.getElementById("sortBtn").textContent = state.sortAsc ? "⬆ 1974 → 2026" : "⬇ 2026 → 1974";
+      render();
+    });
+
+    document.querySelectorAll("#filterBar .chip[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filterBar .chip[data-filter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        render();
+      });
+    });
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+
+    searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      clearSearch.style.display = state.search ? "block" : "none";
+      render();
+    });
+
+    clearSearch.addEventListener("click", () => {
+      searchInput.value = "";
+      state.search = "";
+      clearSearch.style.display = "none";
+      render();
+    });
+
+    document.getElementById("closeSongModal").addEventListener("click", closeSongModal);
+    document.getElementById("songModal").addEventListener("click", (e) => {
+      if (e.target.id === "songModal") closeSongModal();
+    });
+
+    document.getElementById("modalPreviewBtn").addEventListener("click", () => {
+      if (state.selectedSong) toggleSongPreview(state.selectedSong.id);
+    });
+
+    document.getElementById("miniPlayPauseBtn").addEventListener("click", () => {
+      if (playingSongId) toggleSongPreview(playingSongId);
+    });
+
+    document.getElementById("miniStopBtn").addEventListener("click", stopSongPreview);
+
+    document.getElementById("modalFavBtn").addEventListener("click", () => {
+      if (state.selectedSong) toggleFavorite(state.selectedSong.id);
+    });
+
+    document.getElementById("modalShareBtn").addEventListener("click", async () => {
+      if (!state.selectedSong) return;
+      const url = getStreamingUrls(state.selectedSong).spotify;
+      const text = `Roland Kaiser – ${state.selectedSong.title} (${state.selectedSong.displayDate})`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: text, text, url });
+        } catch (_) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(`${text}: ${url}`);
+        alert("Link in die Zwischenablage kopiert!");
+      }
+    });
+
+    const openInstall = () => document.getElementById("installModal").classList.add("open");
+    const closeInstall = () => document.getElementById("installModal").classList.remove("open");
+
+    document.getElementById("installHelpBtn").addEventListener("click", openInstall);
+    document.getElementById("openInstallModal").addEventListener("click", openInstall);
+    document.getElementById("closeInstallModal").addEventListener("click", closeInstall);
+    document.getElementById("installModal").addEventListener("click", (e) => {
+      if (e.target.id === "installModal") closeInstall();
+    });
+
+    saveFavorites();
+    render();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initApp);
+  } else {
+    initApp();
+  }
+</script>
+</body>
+</html>
