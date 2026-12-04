@@ -275,6 +275,64 @@
       color: #0f0c1d;
     }
 
+    /* Roland Kaiser Gala- & Bühnen-Stil */
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -5%, rgba(245, 185, 66, 0.16), transparent 65%),
+        radial-gradient(circle at 88% 18%, rgba(225, 29, 72, 0.09), transparent 45%),
+        linear-gradient(180deg, #0f0c1d 0%, #130f26 55%, #0b0816 100%);
+      background-attachment: fixed;
+    }
+
+    h1 {
+      background: linear-gradient(90deg, #fffbeb 0%, #f5b942 52%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .rk-stage-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(245, 185, 66, 0.14), rgba(180, 83, 9, 0.12), rgba(225, 29, 72, 0.12));
+      border: 1px solid rgba(245, 185, 66, 0.34);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      font-size: 12px;
+      color: #fde68a;
+    }
+
+    .rk-stage-ribbon strong {
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .rk-rose-pill {
+      flex-shrink: 0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 185, 66, 0.18);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .song-card {
+      background: linear-gradient(165deg, rgba(28, 23, 52, 0.94) 0%, rgba(19, 15, 38, 0.96) 100%);
+      border-color: rgba(245, 185, 66, 0.16);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .song-card:hover {
+      border-color: rgba(245, 185, 66, 0.45);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(245, 185, 66, 0.15);
+    }
+
     /* Song List View */
     .song-list {
       display: flex;
@@ -535,8 +593,8 @@
 
     @media (min-width: 520px) {
       .stream-links {
-        grid-template-columns: repeat(4, 1fr);
-        max-width: 420px;
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 390px;
       }
     }
 
@@ -569,12 +627,6 @@
 
     .stream-btn:hover {
       filter: brightness(1.08);
-    }
-
-    .stream-btn.sp {
-      background: rgba(29, 185, 84, 0.16);
-      color: #4ade80;
-      border-color: rgba(29, 185, 84, 0.35);
     }
 
     .stream-btn.ytm {
@@ -666,11 +718,6 @@
       flex-shrink: 0;
     }
 
-    .btn-sp-large {
-      background: #1db954;
-      color: #081c0f;
-    }
-
     .btn-ytm-large {
       background: #ff0033;
       color: #ffffff;
@@ -695,7 +742,7 @@
 
     @media (min-width: 460px) {
       .stream-grid-modal {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -946,6 +993,10 @@
 </header>
 
 <main>
+  <div class="rk-stage-ribbon">
+    <span>✨ <strong>Kaiser-Edition</strong> · Goldene Schlager-Klassiker, Duette &amp; Tour-Momente</span>
+    <span class="rk-rose-pill">1974–2026</span>
+  </div>
   <div class="stats-bar">
     <span id="resultCount">71 Lieder angezeigt</span>
     <div class="view-switch">
@@ -985,9 +1036,6 @@
     <div class="sheet-desc" id="modalDesc"></div>
     <div class="sheet-buttons">
       <div class="stream-grid-modal">
-        <a class="btn-large btn-sp-large" id="modalSpLink" href="#" target="_blank" rel="noopener noreferrer">
-          🎧 Spotify
-        </a>
         <a class="btn-large btn-ytm-large" id="modalYtmLink" href="#" target="_blank" rel="noopener noreferrer">
           🎵 YT Music
         </a>
@@ -1448,7 +1496,6 @@
       .trim();
     const q = encodeURIComponent(`Roland Kaiser ${cleanTitle}`);
     return {
-      spotify: `https://open.spotify.com/search/${q}`,
       ytMusic: `https://music.youtube.com/search?q=${q}`,
       amazonMusic: `https://music.amazon.de/search/${q}`,
       youtube: `https://www.youtube.com/results?search_query=${encodeURIComponent("Roland Kaiser " + song.title)}`
@@ -1503,7 +1550,6 @@
     document.getElementById("modalAlbum").textContent = `Album / Veröffentlichung: ${song.album}`;
     document.getElementById("modalDesc").innerHTML = `${song.note}<br><span style="display:inline-block;margin-top:8px;color:var(--gold);font-weight:700;">📈 Chart-Info: ${song.chartDetail || song.chart}</span>`;
     const links = getStreamingUrls(song);
-    document.getElementById("modalSpLink").href = links.spotify;
     document.getElementById("modalYtmLink").href = links.ytMusic;
     document.getElementById("modalAmzLink").href = links.amazonMusic;
     document.getElementById("modalYtLink").href = links.youtube;
@@ -1603,9 +1649,6 @@
               <button type="button" class="stream-btn preview ${playingSongId === song.id && !audioPlayer.paused ? "playing" : ""}" data-preview-id="${song.id}" onclick="toggleSongPreview(${song.id}, event)" title="30-Sekunden-Hörprobe direkt im Browser abspielen" aria-label="Hörprobe">
                 ${playingSongId === song.id && !audioPlayer.paused ? "⏸ Stopp" : "🔊 Hörprobe"}
               </button>
-              <a class="stream-btn sp" href="${links.spotify}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Auf Spotify suchen" aria-label="Spotify">
-                Spotify
-              </a>
               <a class="stream-btn ytm" href="${links.ytMusic}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Auf YouTube Music suchen" aria-label="YouTube Music">
                 YT Music
               </a>
@@ -1718,7 +1761,7 @@
 
     if (!url) {
       updateAllPreviewButtons();
-      alert("Für diesen Titel stellt Apple Music/iTunes leider keine 30-Sekunden-Hörprobe bereit. Nutze alternativ den YouTube- oder Spotify-Button.");
+      alert("Für diesen Titel stellt Apple Music/iTunes leider keine 30-Sekunden-Hörprobe bereit. Nutze alternativ den YouTube- oder YT-Music-Button.");
       return;
     }
 
@@ -1816,7 +1859,7 @@
 
     document.getElementById("modalShareBtn").addEventListener("click", async () => {
       if (!state.selectedSong) return;
-      const url = getStreamingUrls(state.selectedSong).spotify;
+      const url = getStreamingUrls(state.selectedSong).youtube;
       const text = `Roland Kaiser – ${state.selectedSong.title} (${state.selectedSong.displayDate})`;
       if (navigator.share) {
         try {
