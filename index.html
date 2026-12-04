@@ -1521,6 +1521,78 @@
     return score;
   }
 
+  function scoreDeezerTrackMatch(item, song) {
+    const artist = normalizeText(item.artist && item.artist.name);
+    const track = normalizeText(item.title);
+    const album = normalizeText(item.album && item.album.title);
+
+    if (!artist.includes("roland kaiser")) return -1000;
+    if (artist.includes("karaoke") || artist.includes("tribute") || artist.includes("party")) return -1000;
+    if (album.includes("karaoke") || album.includes("ballermann") || album.includes("apres ski") || album.includes("aprés ski")) return -1000;
+
+    const targetTitle = normalizeText(song.matchTitle || song.title);
+    const targetAlbum = normalizeText(song.matchAlbum || song.album);
+
+    const titleExact = track === targetTitle;
+    const titleStarts = track.startsWith(targetTitle + " ") || track.startsWith(targetTitle + " (") || track.startsWith(targetTitle + " -");
+    const titleContains = track.includes(targetTitle);
+
+    if (!titleExact && !titleStarts && !titleContains) return -500;
+
+    let score = 0;
+    if (titleExact) score += 120;
+    else if (titleStarts) score += 95;
+    else if (titleContains) score += 60;
+
+    if (targetAlbum && album.includes(targetAlbum)) {
+      score += 150;
+    }
+
+    if (
+      album.includes("best of") ||
+      album.includes("alles o.k.") ||
+      album.includes("greatest hits") ||
+      album.includes("super hits") ||
+      album.includes("gold") ||
+      album.includes("my star") ||
+      album.includes("kult")
+    ) {
+      score -= 45;
+    }
+
+    return score;
+  }
+
+  async function fetchDeezerPreview(song) {
+    const queryTitle = song.matchTitle || song.title;
+    const url = `https://api.deezer.com/search?q=${encodeURIComponent('artist:"Roland Kaiser" track:"' + queryTitle + '"')}&output=jsonp`;
+    let data = await fetchViaJsonp(url);
+
+    if (!data || !Array.isArray(data.data) || data.data.length === 0) {
+      const fallbackUrl = `https://api.deezer.com/search?q=${encodeURIComponent("Roland Kaiser " + queryTitle)}&output=jsonp`;
+      data = await fetchViaJsonp(fallbackUrl);
+    }
+
+    if (data && Array.isArray(data.data) && data.data.length > 0) {
+      let bestItem = null;
+      let bestScore = 0;
+
+      for (const item of data.data) {
+        if (!item.preview) continue;
+        const s = scoreDeezerTrackMatch(item, song);
+        if (s > bestScore) {
+          bestScore = s;
+          bestItem = item;
+        }
+      }
+
+      if (bestItem && bestItem.preview && bestScore >= 60) {
+        return bestItem.preview;
+      }
+    }
+    return null;
+  }
+
   async function fetchOriginalCover(song) {
     if (coverCache[song.id]) return coverCache[song.id];
     if (pendingFetches[song.id]) return pendingFetches[song.id];
@@ -1880,13 +1952,19 @@
 
     let url = previewCache[songId];
     if (!url) {
-      await fetchOriginalCover(song);
-      url = previewCache[songId];
+      url = await fetchDeezerPreview(song);
+      if (url) {
+        previewCache[songId] = url;
+        savePreviewCache();
+      } else {
+        await fetchOriginalCover(song);
+        url = previewCache[songId];
+      }
     }
 
     if (!url) {
       updateAllPreviewButtons();
-      alert("Für diesen Titel stellt Apple Music/iTunes leider keine 30-Sekunden-Hörprobe bereit. Nutze alternativ den YouTube- oder YT-Music-Button.");
+      alert("Für diesen Titel steht derzeit weder über Deezer noch über Apple Music/iTunes eine 30-Sekunden-Hörprobe bereit. Nutze alternativ den YouTube- oder YT-Music-Button.");
       return;
     }
 
